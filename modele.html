@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Actualité du jour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--doux:light-dark(#53616a,#a9b8c0);--panneau:light-dark(#e3ecf0,#1a272e);--trait:light-dark(#c6d3d9,#32434c);--rouge:#e3120b;--bleu:light-dark(#22596f,#8cc7de);--surbleu:light-dark(#fff,#10191e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.l{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}
+header{padding-top:0}header .l::before{content:"";display:block;width:52px;height:14px;background:var(--rouge)}
+.haut{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:18px 0;color:var(--doux);font-size:15px}
+h1,h2,.titre{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);max-width:22ch;max-width:none}h2{font-size:26px}
+p{margin:0 0 14px}a{color:var(--bleu)}
+button,.b,select,input{font:500 16px/1.2 Inter,system-ui,sans-serif;min-height:44px;border-radius:6px;border:1px solid var(--trait);background:var(--bg);color:var(--ink);padding:10px 16px}
+button,.b{cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button.p{background:var(--bleu);border-color:var(--bleu);color:var(--surbleu)}button.ok{background:#1d7a46;border-color:#1d7a46;color:#fff}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+.photo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--panneau);margin:26px 0 0}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:800/420}.photo>div{padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}.photo p{margin:0}
+.rang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}select{max-width:100%}.petit{font-size:14px;color:var(--doux)}
+.alerte{border:2px solid var(--rouge);padding:14px 18px;margin:22px 0 0}.alerte p{margin:0}
+section{border-top:1px solid var(--trait);padding:30px 0;margin-top:32px}
+.tete{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.onglets button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.edit{border:1px solid transparent;padding:10px 12px;margin:0 -12px;border-radius:6px;white-space:pre-wrap}.edit:hover{border-color:var(--trait)}.edit:focus{border-color:var(--bleu);outline:none;background:var(--panneau)}
+.titre.edit{font-size:28px;margin-bottom:10px}.corps{max-width:70ch}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.res article{background:var(--panneau);padding:18px;display:flex;flex-direction:column;gap:10px}.res h3{margin:0;font-size:18px}.res .edit{margin:0;flex:1;background:var(--bg)}
+#lien{width:min(100%,560px);flex:1 1 280px}.trop{color:var(--rouge);font-weight:600}
+ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 40px}
+.jours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.jours div{border-top:4px solid var(--trait);padding-top:8px}.jours .n{border-color:var(--rouge)}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}.src{margin-top:0}.photo,.res{grid-template-columns:minmax(0,1fr)}.jours{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="l"><div class="haut"><span id="quand"></span><label class="rang">Autres jours <select id="choix"></select></label></div>
+<h1 id="grand">Chargement de l'article…</h1><div class="alerte" id="alerte" hidden></div></div></header>
+<main class="l" id="tout" hidden>
+<div class="photo" id="photo"><img id="img" alt=""><div><h2>Photo</h2><p id="alt"></p><p class="petit" id="credit"></p><div class="rang"><button class="p" id="cphoto">Copier la photo</button><a class="b" id="tphoto" download>Télécharger</a></div></div></div>
+<p id="sansphoto" hidden style="margin-top:22px">Aucune photo libre adaptée aujourd'hui : ajoutez la vôtre.</p>
+<div class="duo"><section><div class="tete"><div class="rang onglets" role="tablist"><button role="tab" id="ofr">Français</button><button role="tab" id="oen">English</button></div>
+<div class="rang"><button class="p" id="ctitre">Copier le titre</button><button class="p" id="ctexte">Copier le texte</button><a class="b" target="_blank" rel="noopener" href="https://www.shoreline-talent.com/wp-admin/post-new.php">Ouvrir WordPress</a></div></div>
+<p class="petit"><span id="infos"></span> Cliquez dans le texte pour le corriger : vos changements restent sur cet appareil. <button id="retablir" style="min-height:44px">Rétablir l'original</button></p>
+<div class="titre edit" id="titre" contenteditable="true" role="textbox" aria-label="Titre"></div><div class="corps edit" id="corps" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de l'article"></div></section>
+<section class="src"><h2 style="margin-bottom:14px">Vérifier les sources</h2><ul id="sources"></ul><p class="petit" style="margin-top:14px">Relisez les faits, les chiffres et les dates avant de publier.</p></section></div>
+<section><div class="tete"><h2>Réseaux sociaux</h2><a class="b" target="_blank" rel="noopener" href="https://publish.buffer.com">Ouvrir Buffer</a></div>
+<div class="rang" style="margin-bottom:20px"><label for="lien">Lien de l'article publié</label><input id="lien" type="url" placeholder="https://www.shoreline-talent.com/…"></div><div class="res" id="res"></div></section>
+<section><h2>Prochains jours</h2><div class="jours" id="jours"></div></section></main>
+<script>window.DONNEES=/*DONNEES*/null;</script>
+<script>{
+const $=i=>document.getElementById(i),NOMS={facebook:'Facebook',linkedin:'LinkedIn',x:'X'};
+let D,a,langue='fr',saisie={};
+const cle=()=>'actu-'+a.date,lire=()=>{try{return JSON.parse(localStorage.getItem(cle()))||{}}catch{return{}}},garder=()=>{try{localStorage.setItem(cle(),JSON.stringify(saisie))}catch{}};
+const jour=(s,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>new Date(s+'T12:00').toLocaleDateString('fr-FR',o);
+const original=k=>k=='titre'?a[langue].titre:[a[langue].chapeau,...a[langue].paragraphes,'Sources : '+[...new Set(a.sources.map(s=>s.media))].join(', ')].join('\n\n');
+const val=(k,o)=>saisie[k]??o,texte=e=>e.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dit(b,ok,m){const t=b.dataset.t||=b.textContent;b.textContent=m||(ok?'Copié':'Échec, copiez à la main');b.classList.toggle('ok',ok);clearTimeout(b.m);b.m=setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},2200)}
+async function copier(b,t,riche){try{if(riche&&window.ClipboardItem)await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob([t.split(/\n{2,}/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')],{type:'text/html'})})]);else await navigator.clipboard.writeText(t);dit(b,true)}
+catch{const z=document.createElement('textarea');z.value=t;document.body.append(z);z.select();let ok=false;try{ok=document.execCommand('copy')}catch{}z.remove();dit(b,ok)}}
+const taille=t=>[...t.replace(/https?:\/\/\S+/g,'x'.repeat(23))].reduce((n,c)=>n+(c.codePointAt(0)>0x10ff&&!(c>='\u2000'&&c<='\u200d')&&!(c>='\u2010'&&c<='\u201f')&&!(c>='\u2032'&&c<='\u2037')?2:1),0);
+const avecLien=(n,t)=>{const l=$('lien').value.trim();return l?t+(n=='x'?'\n':"\n\nLire l'article : ")+l:t};
+function compter(){for(const n in NOMS){const e=$('r-'+n);if(!e)continue;const t=avecLien(n,texte(e)),c=$('c-'+n),k=n=='x'?taille(t):t.length,m=n=='x'?280:n=='linkedin'?3000:5000;c.textContent=k+' / '+m+' caractères'+($('lien').value.trim()?', lien inclus':', sans le lien');c.classList.toggle('trop',k>m)}
+$('infos').textContent=(texte($('corps')).match(/[\p{L}\p{N}]+/gu)||[]).length+' mots.'}
+function article(){if(!a[langue])langue='fr';for(const x of['fr','en']){$('o'+x).setAttribute('aria-selected',x==langue);$('o'+x).disabled=!a[x]}
+$('titre').textContent=val(langue+'titre',original('titre'));$('corps').textContent=val(langue+'corps',original('corps'));$('titre').lang=$('corps').lang=langue;compter()}
+function montrer(d){a=D.articles.find(x=>x.date==d)||D.articles[0];saisie=lire();langue='fr';$('tout').hidden=false;$('choix').value=a.date;
+$('quand').textContent=jour(a.date)+' – actualité '+a.genre+'e';$('grand').textContent=a.fr.titre;
+$('alerte').hidden=!a.alertes.length;$('alerte').innerHTML='';if(a.alertes.length){const p=document.createElement('p');p.textContent='À vérifier avant de publier : '+a.alertes.join(' ; ');$('alerte').append(p)}
+const i=a.image;$('photo').hidden=!i;$('photo').style.display=i?'':'none';$('sansphoto').hidden=!!i;
+if(i){$('img').src=i.fichier;$('img').alt=i.description;$('alt').textContent=i.description;$('credit').textContent='Photo d’illustration : '+[i.auteur,i.licence].filter(Boolean).join(', ')+'. ';const l=document.createElement('a');l.href=i.page;l.target='_blank';l.rel='noopener';l.textContent='Page d’origine';$('credit').append(l);$('tphoto').href=i.fichier;$('tphoto').download='actualite-'+a.date+'.jpg'}
+$('lien').value=saisie.lien||'';$('res').innerHTML='';for(const n in NOMS){const x=document.createElement('article');x.innerHTML=`<h3>${NOMS[n]}</h3><div class="edit" id="r-${n}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte ${NOMS[n]}"></div><span class="petit" id="c-${n}"></span><button class="p" id="b-${n}">Copier pour ${NOMS[n]}</button>`;$('res').append(x);const e=$('r-'+n);e.textContent=val(n,a.textes[n]);e.oninput=()=>{saisie[n]=texte(e);garder();compter()};$('b-'+n).onclick=ev=>copier(ev.target,avecLien(n,texte(e)))}
+$('sources').innerHTML='';for(const s of a.sources){const l=document.createElement('li'),h=document.createElement('a');h.textContent=s.titre;h.href=/^https?:/.test(s.lien)?s.lien:'#';h.target='_blank';h.rel='noopener';l.append(s.media+' : ',h);$('sources').append(l)}article()}
+for(const k of['titre','corps']){$(k).oninput=()=>{saisie[langue+k]=texte($(k));garder();compter()}}
+document.addEventListener('paste',e=>{if(e.target.closest?.('.edit')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+$('lien').oninput=()=>{saisie.lien=$('lien').value.trim();garder();compter()};
+$('ofr').onclick=()=>{langue='fr';article()};$('oen').onclick=()=>{langue='en';article()};
+$('ctitre').onclick=e=>copier(e.target,texte($('titre')));$('ctexte').onclick=e=>copier(e.target,texte($('corps')),true);
+$('retablir').onclick=()=>{delete saisie[langue+'titre'];delete saisie[langue+'corps'];garder();article()};
+$('cphoto').onclick=async e=>{const b=e.target;try{const c=document.createElement('canvas'),i=$('img');await i.decode();c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>c.toBlob(r,'image/png'))})]);dit(b,true)}catch{dit(b,false,'Utilisez Télécharger')}};
+$('choix').onchange=e=>montrer(e.target.value);
+(()=>{D=window.DONNEES;
+if(!D?.articles.length){$('grand').textContent='Le premier article arrive demain matin.';return}
+for(const x of D.articles){const o=document.createElement('option');o.value=x.date;o.textContent=jour(x.date,{day:'numeric',month:'short'})+' – '+x.fr.titre.slice(0,45);$('choix').append(o)}
+const j0=new Date();for(let n=1;n<5;n++){const d=new Date(j0.getFullYear(),j0.getMonth(),j0.getDate()+n),z=Date.parse(D.debut+'T00:00Z'),k=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-z)/864e5),g=D.cycle[((k%D.cycle.length)+D.cycle.length)%D.cycle.length],e=document.createElement('div');if(g=='national')e.className='n';e.textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+' : '+g;$('jours').append(e)}
+montrer()})()
+}</script></body></html>

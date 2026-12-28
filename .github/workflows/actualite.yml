@@ -1,0 +1,66 @@
+name: Actualité quotidienne
+on:
+  schedule:
+    - cron: "17 4 * * *"      # 7h17 à Madagascar : article du jour
+    - cron: "47 6-16/2 * * *" # 9h47 à 19h47, toutes les 2 h : annonces sur les réseaux
+  workflow_dispatch:
+    inputs:
+      commande:
+        description: "Que faire ?"
+        type: choice
+        options: [essai, jour, suivi, sources]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency: actualite
+jobs:
+  actualite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lancer l'outil
+        env:
+          PYTHONUNBUFFERED: "1"
+          COMMANDE: ${{ inputs.commande || (github.event.schedule == '17 4 * * *' && 'jour') || 'suivi' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::Clé Gemini pas encore ajoutée : l'outil attend."
+            exit 0
+          fi
+          python3 -m pip install --quiet pillow
+          python3 outil.py "$COMMANDE"
+      - name: Afficher l'aperçu
+        if: always()
+        run: if [ -f apercu.md ]; then cat apercu.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Enregistrer l'historique
+        if: always()
+        run: |
+          [ -f historique.json ] || exit 0
+          git config user.name "actu-bot"
+          git config user.email "actu-bot@users.noreply.github.com"
+          git add historique.json
+          for f in photos articles.json page-du-jour.html; do [ ! -e "$f" ] || git add "$f"; done
+          git diff --cached --quiet || { git commit -m "Historique"; git push; }
+  page:
+    needs: actualite
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 4 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: mkdir _site && cp page-du-jour.html _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+      - id: site
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,58 @@
+{
+  "debut_cycle": "2026-12-27",
+  "cycle": [
+    "international",
+    "international",
+    "national"
+  ],
+  "site": "https://www.shoreline-talent.com",
+  "modeles_gemini": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash",
+    "gemini-flash-lite-latest"
+  ],
+  "mots_article": [
+    400,
+    650
+  ],
+  "age_max_heures": 48,
+  "reseaux": {
+    "facebook": true,
+    "linkedin": true,
+    "x": true
+  },
+  "sources": {
+    "international": [
+      "https://www.rfi.fr/fr/afrique/rss",
+      "https://www.rfi.fr/fr/economie/rss",
+      "https://www.france24.com/fr/afrique/rss",
+      "https://feeds.bbci.co.uk/afrique/rss.xml",
+      "https://news.un.org/feed/subscribe/fr/news/all/rss.xml"
+    ],
+    "national": [
+      "https://www.lexpress.mg/feeds/posts/default?alt=rss",
+      "https://www.madagascar-tribune.com/spip.php?page=backend",
+      "https://2424.mg/feed/"
+    ]
+  },
+  "tendances": {
+    "international": "https://news.google.com/rss/search?q=%C3%A9conomie+OR+g%C3%A9opolitique+Afrique+when:1d&hl=fr&gl=FR&ceid=FR:fr",
+    "national": "https://news.google.com/rss/search?q=Madagascar+%C3%A9conomie+OR+politique+when:2d&hl=fr&gl=FR&ceid=FR:fr"
+  },
+  "categorie_francais": 14,
+  "version_anglaise": true,
+  "image": {
+    "active": true,
+    "largeur": 800,
+    "hauteur": 420,
+    "poids_max_ko": 80
+  },
+  "buffer": {
+    "envoi": "shareNow",
+    "canaux": {
+      "facebook": "",
+      "linkedin": "",
+      "x": ""
+    }
+  }
+}
