@@ -109,9 +109,12 @@ class Test(unittest.TestCase):
     def test_sans_buffer(self):
         self.env["BUFFER_API_KEY"] = ""; r = self.publier(); self.assertEqual((r.returncode, self.sociaux()), (0, []))
         self.assertIn("dans Buffer", FAUX["pages"][0]["body"])
+    def test_verification_buffer(self):
+        r = self.lancer("buffer"); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("x : trouvé (page)", r.stdout)
+        self.assertEqual((FAUX["annonces"], FAUX["depot"]), ([], None))
     def test_deux_comptes_ne_devine_pas(self):
         FAUX["canaux"] = [{"id": "perso", "name": "Profil perso", "service": "linkedin", "type": "profile"}]; r = self.publier()
-        self.assertIn("Profil perso", r.stderr); self.assertEqual(self.sociaux(), ["facebook", "twitter"])
+        self.assertIn("page, profile", r.stderr); self.assertNotIn("Profil perso", r.stderr + r.stdout); self.assertEqual(self.sociaux(), ["facebook", "twitter"])
     def test_aucune_image(self):
         for cas in ({"sans_image": True}, {"sans_image": False, "choix": -1}):
             FAUX.update(cas); (self.d / "h.json").unlink(missing_ok=True); r = self.lancer("jour")

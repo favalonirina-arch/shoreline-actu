@@ -30,8 +30,8 @@ L'outil cherche des photos **CC0 ou du domaine public** (Wikimedia Commons, Open
 | `BUFFER_API_KEY` | Annonces automatiques | publish.buffer.com/settings/api, droits `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write` |
 | `PEXELS_API_KEY` | Plus de photos (facultatif) | pexels.com/api ; photos gratuites, sous la licence de Pexels |
 
-Si Buffer contient plusieurs comptes du même réseau, indiquez le nom du bon dans `config.json`, à la ligne `buffer > canaux`.
+Si Buffer contient plusieurs comptes du même réseau, indiquez le nom ou le type (`page`, `profile`) du bon dans `config.json`, à la ligne `buffer > canaux`.
 
 ## Lancer à la main
 
-Onglet **Actions > Actualité quotidienne > Run workflow** : `jour` (page du jour), `essai` (aperçu sans rien créer), `suivi` (annonces), `sources` (vérifie les journaux et les photos).
+Onglet **Actions > Actualité quotidienne > Run workflow** : `jour` (page du jour), `essai` (aperçu sans rien créer), `suivi` (annonces), `sources` (vérifie les journaux et les photos), `buffer` (vérifie les comptes Buffer sans publier).

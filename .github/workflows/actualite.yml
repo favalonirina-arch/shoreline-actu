@@ -8,7 +8,7 @@ on:
       commande:
         description: "Que faire ?"
         type: choice
-        options: [essai, jour, suivi, sources]
+        options: [essai, jour, suivi, sources, buffer]
 permissions:
   contents: write
   issues: write

@@ -493,12 +493,12 @@ def canal(cfg, canaux, reseau):
     possibles = [c for c in canaux if c["service"] == RESEAUX[reseau] and c.get("type") != "group"]
     nom = cfg["buffer"]["canaux"].get(reseau)
     if nom:
-        possibles = [c for c in possibles if c["name"] == nom]
+        possibles = [c for c in possibles if nom in (c["name"], c.get("type"))]
     if not possibles:
         raise RuntimeError("compte introuvable dans Buffer")
     if len(possibles) > 1:
-        raise RuntimeError("plusieurs comptes dans Buffer, indiquez lequel dans config.json (buffer > canaux) : "
-                           + ", ".join(c["name"] for c in possibles))
+        raise RuntimeError("plusieurs comptes dans Buffer, indiquez lequel dans config.json (buffer > canaux) son nom ou son type : "
+                           + ", ".join(str(c.get("type")) for c in possibles))  # pas de nom : journaux publics
     return possibles[0]
 
 
@@ -663,6 +663,22 @@ def commande_essai(cfg, historique, sauver, jour):
     return []
 
 
+def commande_buffer(cfg, historique, sauver, jour):
+    """Vérifie la clé et les comptes Buffer, sans rien publier ni afficher de nom."""
+    try:
+        canaux = canaux_buffer()
+    except Exception as err:
+        return [f"Buffer inaccessible : {err}"]
+    print("Buffer | clé acceptée,", len(canaux), "comptes :", ", ".join(sorted(f"{c['service']} ({c.get('type')})" for c in canaux)))
+    echecs = []
+    for nom in RESEAUX:
+        try:
+            print(f"Buffer | {nom} : trouvé ({canal(cfg, canaux, nom).get('type')})")
+        except Exception as err:
+            echecs.append(f"Buffer, {nom} : {err}")
+    return echecs
+
+
 def commande_sources(cfg, historique, sauver, jour):
     """Vérifie chaque journal et chaque banque d'images, sans IA ni publication."""
     for genre, flux in cfg["sources"].items():
@@ -685,7 +701,8 @@ def commande_sources(cfg, historique, sauver, jour):
 
 
 def main():
-    commandes = {"jour": commande_jour, "suivi": commande_suivi, "essai": commande_essai, "sources": commande_sources}
+    commandes = {"jour": commande_jour, "suivi": commande_suivi, "essai": commande_essai, "sources": commande_sources,
+                 "buffer": commande_buffer}
     if len(sys.argv) != 2 or sys.argv[1] not in commandes:
         sys.exit(__doc__)
     cfg = json.loads(Path(os.environ.get("CONFIG", ICI / "config.json")).read_text(encoding="utf-8"))
