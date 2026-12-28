@@ -427,7 +427,8 @@ def page_html(cfg, articles, sortie):
         if x["image"]:
             octets = (sortie / x["image"]["fichier"]).read_bytes()
             x["image"]["fichier"] = "data:image/jpeg;base64," + base64.b64encode(octets).decode()
-    donnees = json.dumps({"debut": cfg["debut_cycle"], "cycle": cfg["cycle"], "articles": pages}, ensure_ascii=False)
+    donnees = json.dumps({"debut": cfg["debut_cycle"], "cycle": cfg["cycle"], "articles": pages,
+                          "auto": bool(os.environ.get("BUFFER_API_KEY", "").strip())}, ensure_ascii=False)
     modele = (ICI / "modele.html").read_text(encoding="utf-8")
     (sortie / "page-du-jour.html").write_text(
         modele.replace("/*DONNEES*/null", donnees.replace("<", "\\u003c")), encoding="utf-8")

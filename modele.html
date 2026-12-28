@@ -43,6 +43,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:6px}
 <div class="titre edit" id="titre" contenteditable="true" role="textbox" aria-label="Titre"></div><div class="corps edit" id="corps" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de l'article"></div></section>
 <section class="src"><h2 style="margin-bottom:14px">Vérifier les sources</h2><ul id="sources"></ul><p class="petit" style="margin-top:14px">Relisez les faits, les chiffres et les dates avant de publier.</p></section></div>
 <section><div class="tete"><h2>Réseaux sociaux</h2><a class="b" target="_blank" rel="noopener" href="https://publish.buffer.com">Ouvrir Buffer</a></div>
+<div class="alerte" id="auto" style="margin:0 0 20px" hidden><p><strong>Rien à copier ici.</strong> Quand l'article est publié sur le site, ces textes partent tout seuls avec Buffer, en général dans les 2 heures, entre 9h47 et 19h47. Les corrections faites ci-dessous ne sont pas envoyées. Ne copiez un texte que si l'annonce n'est pas partie.</p></div>
 <div class="rang" style="margin-bottom:20px"><label for="lien">Lien de l'article publié</label><input id="lien" type="url" placeholder="https://www.shoreline-talent.com/…"></div><div class="res" id="res"></div></section>
 <section><h2>Prochains jours</h2><div class="jours" id="jours"></div></section></main>
 <script>window.DONNEES=/*DONNEES*/null;</script>
@@ -78,7 +79,7 @@ $('ctitre').onclick=e=>copier(e.target,texte($('titre')));$('ctexte').onclick=e=
 $('retablir').onclick=()=>{delete saisie[langue+'titre'];delete saisie[langue+'corps'];garder();article()};
 $('cphoto').onclick=async e=>{const b=e.target;try{const c=document.createElement('canvas'),i=$('img');await i.decode();c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>c.toBlob(r,'image/png'))})]);dit(b,true)}catch{dit(b,false,'Utilisez Télécharger')}};
 $('choix').onchange=e=>montrer(e.target.value);
-(()=>{D=window.DONNEES;
+(()=>{D=window.DONNEES;$('auto').hidden=!D?.auto;
 if(!D?.articles.length){$('grand').textContent='Le premier article arrive demain matin.';return}
 for(const x of D.articles){const o=document.createElement('option');o.value=x.date;o.textContent=jour(x.date,{day:'numeric',month:'short'})+' – '+x.fr.titre.slice(0,45);$('choix').append(o)}
 const j0=new Date();for(let n=1;n<5;n++){const d=new Date(j0.getFullYear(),j0.getMonth(),j0.getDate()+n),z=Date.parse(D.debut+'T00:00Z'),k=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-z)/864e5),g=D.cycle[((k%D.cycle.length)+D.cycle.length)%D.cycle.length],e=document.createElement('div');if(g=='national')e.className='n';e.textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+' : '+g;$('jours').append(e)}
