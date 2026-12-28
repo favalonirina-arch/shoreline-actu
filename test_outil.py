@@ -33,7 +33,7 @@ class Serveur(BaseHTTPRequestHandler):
             pages = {} if FAUX["sans_image"] else {"1": {"title": "File:Port.jpg", "index": 1, "imageinfo": [{"thumburl": FAUX["base"] + "/photo", "descriptionurl": "https://c/port", "width": 1600, "height": 900, "extmetadata": {"LicenseShortName": {"value": "CC0"}, "Artist": {"value": "<a>Ann</a>"}}}]}}
             return self.rep({"query": {"pages": pages}})
         if "/media/" in self.path: return self.rep({"source_url": FAUX["base"] + "/photo"})
-        if "_fields=title" in self.path: return self.rep([{"title": {"rendered": "D&eacute;j&agrave; vu"}}])
+        if "_fields=title" in self.path: return self.rep([{"title": {"rendered": "D&eacute;j&agrave; vu"}, "link": "https://site/deja"}])
         if "/posts?" in self.path:
             autre = {"link": "https://site/autre", "title": {"rendered": "Autre"}, "content": {"rendered": "<p>rien à voir avec ce sujet du tout aujourd'hui</p>"}, "featured_media": 0}
             return self.rep([autre] + ([{"link": "https://site/article", "title": {"rendered": "Titre changé"}, "content": {"rendered": FAUX["publie"]}, "featured_media": 55}] if FAUX["publie"] else []))
@@ -46,7 +46,8 @@ class Serveur(BaseHTTPRequestHandler):
             if "numero\"" in corps: r = {"numero": FAUX["choix"], "description": "Vue du port"}
             elif "numeros" in corps: r = {"numeros": [0]}
             else:
-                r = {"titre": "Toamasina s'agrandit", "chapeau": "Un chantier majeur <b>.", "sources_utilisees": [0, 9], "recherches_image": ["Toamasina port"], "facebook": "fb", "linkedin": "li (test) #RH", "x": "x " * 200,
+                r = {"mot_cle": "port de Toamasina", "mots_cles": ["extension"], "titre_seo": "Port de Toamasina", "meta_description": "Le port de Toamasina " + "s'agrandit " * 10, "slug": "Port de Toamasina été", "lien_interne": 0,
+                     "titre": "Toamasina s'agrandit", "chapeau": "Un chantier majeur <b>." + FAUX["ajout"], "sources_utilisees": [0, 9], "recherches_image": ["Toamasina port"], "facebook": "fb", "linkedin": "li (test) #RH", "x": "x " * 200,
                      "paragraphes": [f"mot{chr(97+i%26)} suite" for i in range(300)] + [f"Budget de {FAUX['chiffre']} millions."]}
             return self.rep({"candidates": [{"content": {"parts": [{"text": json.dumps(r)}]}}]})
         if self.path.endswith("/issues"): FAUX["pages"].append(json.loads(corps)); return self.rep({"html_url": "https://gh/1"}, 201)
@@ -65,7 +66,7 @@ class Test(unittest.TestCase):
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), Serveur)
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         b = f"http://127.0.0.1:{self.srv.server_port}"
-        FAUX.update(base=b, envois=[], chiffre="411", panne_linkedin=False, pages=[], publie="", sans_image=False, choix=0, annonces=[], canaux=[], depot=None, muet=False, longueur=30)
+        FAUX.update(base=b, envois=[], chiffre="411", panne_linkedin=False, pages=[], publie="", sans_image=False, choix=0, annonces=[], canaux=[], depot=None, muet=False, longueur=30, ajout="")
         self.d = Path(tempfile.mkdtemp())
         self.env = {**os.environ, "NO_PROXY": "*", "no_proxy": "*", "PAUSE": "0", "CONFIG": str(self.d / "c.json"), "HISTORIQUE": str(self.d / "h.json"),
                     "GEMINI_BASE": b, "BUFFER_BASE": b + "/buffer", "BUFFER_DEPOT_BASE": b, "GITHUB_API_URL": b, "GITHUB_REPOSITORY": "moi/depot", "SORTIE": str(self.d),
@@ -133,6 +134,11 @@ class Test(unittest.TestCase):
         FAUX["panne_linkedin"] = True; r = self.publier(); self.assertNotEqual(r.returncode, 0); self.assertIn("linkedin", r.stderr)
         FAUX["panne_linkedin"] = False; self.assertEqual(self.lancer("suivi").returncode, 0)
         self.assertEqual(sorted(self.sociaux()), ["facebook", "linkedin", "twitter"])
+    def test_seo_et_sources_non_publiees(self):
+        FAUX["ajout"] = " Selon RFI."; self.lancer("jour"); b = FAUX["pages"][0]["body"]
+        self.assertIn("port-de-toamasina-ete", b); self.assertIn("média cité dans l'article : RFI", b); self.assertNotIn("Sources :", b)
+        a = json.loads((self.d / "articles.json").read_text())[0]; self.assertEqual(a["fr"]["lien_interne"]["lien"], "https://site/deja")
+        m = outil.controler_seo({**a["fr"], "titre_seo": "x" * 61}); self.assertTrue(any("titre_seo trop long" in x for x in m)); self.assertTrue(any("intertitres" in x for x in m))
     def test_dates_vagues(self):
         a = {"titre": "", "chapeau": "", "paragraphes": ["Le 25 décembre de l'année dernière"]}
         self.assertTrue(outil.controler_dates(a)); a["paragraphes"] = ["Le 25 décembre 2026"]; self.assertFalse(outil.controler_dates(a))

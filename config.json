@@ -6,6 +6,7 @@
     "national"
   ],
   "site": "https://www.shoreline-talent.com",
+  "categorie_anglais": 36,
   "modeles_gemini": [
     "gemini-3.5-flash",
     "gemini-3.6-flash",
