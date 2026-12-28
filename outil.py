@@ -771,6 +771,20 @@ def commande_buffer(cfg, historique, sauver, jour):
     return echecs
 
 
+def commande_verifier(cfg, historique, sauver, jour):
+    """Dit si les articles récents sont retrouvés sur le site, sans rien annoncer."""
+    for e in historique:
+        if (jour - date.fromisoformat(e["date"])).days <= 7:
+            post = article_publie(cfg, e)
+            etat = (f"trouvé, {post['link']}, photo : {'oui' if post.get('featured_media') else 'non'}" if post
+                    else "pas trouvé")
+            print(f"Article {e['date']} ({e.get('langue', 'fr')}) : {etat}")
+    for categorie in ("categorie_francais", "categorie_anglais"):
+        for p in articles_du_site(cfg, categorie)[:3]:
+            print(f"Site, {categorie} : {p['titre'][:80]}")
+    return []
+
+
 def commande_sources(cfg, historique, sauver, jour):
     """Vérifie chaque journal et chaque banque d'images, sans IA ni publication."""
     for genre, flux in cfg["sources"].items():
@@ -795,7 +809,7 @@ def commande_sources(cfg, historique, sauver, jour):
 
 def main():
     commandes = {"jour": commande_jour, "suivi": commande_suivi, "essai": commande_essai, "sources": commande_sources,
-                 "buffer": commande_buffer}
+                 "buffer": commande_buffer, "verifier": commande_verifier}
     if len(sys.argv) != 2 or sys.argv[1] not in commandes:
         sys.exit(__doc__)
     cfg = json.loads(Path(os.environ.get("CONFIG", ICI / "config.json")).read_text(encoding="utf-8"))

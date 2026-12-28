@@ -108,6 +108,8 @@ class Test(unittest.TestCase):
         self.assertLessEqual(len(t.split("\n")[0]) + 24, 280); self.assertTrue(t.endswith("https://site/en"))
         self.assertTrue(all(a["assets"] == [{"image": {"id": "img9"}}] for a in FAUX["annonces"])); self.assertTrue(FAUX["depot"])
         self.assertEqual(FAUX["annonces"][0]["metadata"], {"facebook": {"type": "post"}})
+    def test_verifier_n_annonce_rien(self):
+        self.lancer("jour"); r = self.lancer("verifier"); self.assertIn("(en) : pas trouvé", r.stdout); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual(self.sociaux(), [])
     def test_annonces_en_anglais_seulement(self):
         self.lancer("jour"); FAUX["publie"] = "".join(f"<p>{x}</p>" for x in json.loads((self.d / "h.json").read_text())[0]["texte"].split("\n"))
         self.lancer("suivi"); self.assertEqual(self.sociaux(), [])  # article français seul : aucune annonce
