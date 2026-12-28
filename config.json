@@ -17,6 +17,9 @@
     650
   ],
   "age_max_heures": 48,
+  "langues_annonces": [
+    "en"
+  ],
   "reseaux": {
     "facebook": true,
     "linkedin": true,

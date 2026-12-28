@@ -83,7 +83,7 @@ class Test(unittest.TestCase):
     def publier(self):
         """Simule l'utilisateur : page du jour, copie dans WordPress avec une petite retouche, puis suivi."""
         r = self.lancer("jour"); self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
-        FAUX["publie"] = "<p>Ajout.</p>" + "".join(f"<p>{p}</p>" for p in json.loads((self.d / "h.json").read_text())[0]["texte"].split("\n")[1:-20])
+        FAUX["publie_en"] = "<p>Ajout.</p>" + "".join(f"<p>{p}</p>" for p in json.loads((self.d / "h.json").read_text())[0]["texte"].split("\n")[1:-20])
         return self.lancer("suivi")
 
     def test_licences(self):
@@ -97,7 +97,7 @@ class Test(unittest.TestCase):
         r = self.lancer("jour"); self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         self.assertEqual(Image.open(next((self.d / "photos").glob("*.jpg"))).size, (800, 420))
         page = FAUX["pages"][0]; self.assertEqual(page["assignees"], ["moi"])
-        for x in ("en français", "en anglais", "Facebook, en français :", "LinkedIn, en anglais :", "X, en anglais :", "```text\nToamasina s'agrandit\n```", "photos/", "post-new.php"): self.assertIn(x, page["body"])
+        for x in ("en français", "en anglais", "Facebook, en anglais :", "LinkedIn, en anglais :", "X, en anglais :", "```text\nToamasina s'agrandit\n```", "photos/", "post-new.php"): self.assertIn(x, page["body"])
         h = (self.d / "page-du-jour.html").read_text(); self.assertIn("data:image/jpeg;base64,", h); self.assertNotIn("/*DONNEES*/", h); self.assertIn("Toamasina s'agrandit", h)
         self.lancer("jour"); self.assertEqual(len(FAUX["pages"]), 1); self.assertEqual(self.sociaux(), [])
     def test_annonce_apres_publication(self):
@@ -105,15 +105,15 @@ class Test(unittest.TestCase):
         r = self.publier(); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual(sorted(self.sociaux()), ["facebook", "linkedin", "twitter"])
         self.lancer("suivi"); self.assertEqual(len(self.sociaux()), 3)
         t = [a for a in FAUX["annonces"] if a["channelId"] == "twitter"][0]["text"]
-        self.assertLessEqual(len(t.split("\n")[0]) + 24, 280); self.assertTrue(t.endswith("https://site/article"))
+        self.assertLessEqual(len(t.split("\n")[0]) + 24, 280); self.assertTrue(t.endswith("https://site/en"))
         self.assertTrue(all(a["assets"] == [{"image": {"id": "img9"}}] for a in FAUX["annonces"])); self.assertTrue(FAUX["depot"])
         self.assertEqual(FAUX["annonces"][0]["metadata"], {"facebook": {"type": "post"}})
-    def test_anglais_annonce_a_part(self):
-        self.publier(); h = json.loads((self.d / "h.json").read_text()); self.assertEqual([e["langue"] for e in h], ["fr", "en"])
-        self.assertTrue(all("Lire l’article" in a["text"] or a["channelId"] == "twitter" for a in FAUX["annonces"]))
-        FAUX["publie_en"] = FAUX["publie"]; self.lancer("suivi"); self.assertEqual(len(self.sociaux()), 6)
+    def test_annonces_en_anglais_seulement(self):
+        self.lancer("jour"); FAUX["publie"] = "".join(f"<p>{x}</p>" for x in json.loads((self.d / "h.json").read_text())[0]["texte"].split("\n"))
+        self.lancer("suivi"); self.assertEqual(self.sociaux(), [])  # article français seul : aucune annonce
+        FAUX["publie_en"] = FAUX["publie"]; self.lancer("suivi"); self.assertEqual(len(self.sociaux()), 3)
         self.assertEqual(sum("Read the article: https://site/en" in a["text"] for a in FAUX["annonces"]), 2)
-        self.lancer("suivi"); self.assertEqual(len(self.sociaux()), 6)
+        self.assertFalse(any("Lire l" in a["text"] for a in FAUX["annonces"]))
     def test_sans_buffer(self):
         self.env["BUFFER_API_KEY"] = ""; r = self.publier(); self.assertEqual((r.returncode, self.sociaux()), (0, []))
         self.assertIn("dans Buffer", FAUX["pages"][0]["body"])

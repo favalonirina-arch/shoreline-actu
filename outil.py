@@ -493,11 +493,11 @@ def page_du_jour(cfg, jour, genre, a, en, sources, image, problemes):
         lignes += ["## 3. L'article en anglais", "", "Catégorie **News**.", "", "Titre :", "", a_copier(en["titre"]),
                    "", "Texte :", "", a_copier(texte_wordpress(en)), "", *lignes_seo(en)]
     if os.environ.get("BUFFER_API_KEY", "").strip():
-        lignes += ["## 4. Les réseaux sociaux", "", "Rien à faire : l'outil annonce avec Buffer l'article français et "
-                   "l'article anglais, chacun une fois publié. Textes prévus :", ""]
+        lignes += ["## 4. Les réseaux sociaux", "", "Rien à faire : l'outil annonce l'article anglais avec Buffer, en anglais, "
+                   "une fois publié. Textes prévus :", ""]
     else:
         lignes += ["## 4. Les réseaux sociaux", "", "Ajoutez le lien de l'article et la photo dans Buffer.", ""]
-    for langue, textes in (("français", a), ("anglais", en)):
+    for langue, textes in (("anglais", en),):
         for nom in RESEAUX if textes else ():
             lignes += [f"{ {'facebook': 'Facebook', 'linkedin': 'LinkedIn', 'x': 'X'}[nom]}, en {langue} :", "",
                        a_copier(textes[nom]), ""]
@@ -717,7 +717,7 @@ def commande_suivi(cfg, historique, sauver, jour):
         return []
     echecs = []
     for e in historique:
-        if (jour - date.fromisoformat(e["date"])).days > 7:
+        if e.get("langue", "fr") not in cfg["langues_annonces"] or (jour - date.fromisoformat(e["date"])).days > 7:
             continue
         if not e["url"]:
             try:
