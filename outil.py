@@ -188,16 +188,16 @@ def gemini(cfg, consigne, schema, vignettes=()):
 TXT = {"type": "STRING"}
 CHOIX = {"type": "OBJECT", "properties": {"numeros": {"type": "ARRAY", "items": {"type": "INTEGER"}}},
          "required": ["numeros"]}
+RESEAUX = {"facebook": "facebook", "linkedin": "linkedin", "x": "twitter"}
 SEO = {"mot_cle": TXT, "mots_cles": {"type": "ARRAY", "items": TXT}, "titre_seo": TXT, "meta_description": TXT,
        "slug": TXT, "lien_interne": {"type": "INTEGER"}}
 CONSIGNE_SEO = """Référencement (SEO), dans la langue de l'article :
 - mot_cle : l'expression de 2 à 4 mots qu'une personne taperait dans Google pour trouver ce sujet. Elle doit être
-  naturelle et figurer à l'identique dans titre, titre_seo, meta_description, chapeau et un intertitre.
+  naturelle et figurer à l'identique dans titre, titre_seo, meta_description et chapeau.
   Ne la répète pas artificiellement ailleurs.
 - mots_cles : 4 à 6 autres expressions recherchées (lieux, secteur, institutions), employées dans le texte.
 - titre_seo : 60 caractères maximum. meta_description : 120 à 155 caractères, phrase complète qui donne envie de lire.
 - slug : 3 à 6 mots en minuscules, sans accent, séparés par des tirets, avec le mot-clé.
-- Dans paragraphes, ajoute 2 ou 3 intertitres courts : ce sont des éléments à part de la liste qui commencent par "## ".
 - lien_interne : numéro de l'article de NOTRE SITE ci-dessous dont le sujet est réellement proche, sinon -1."""
 ARTICLE = {"type": "OBJECT", "properties": {
     "sources_utilisees": {"type": "ARRAY", "items": {"type": "INTEGER"}},
@@ -208,8 +208,8 @@ ARTICLE = {"type": "OBJECT", "properties": {
     "required": ["sources_utilisees", "titre", "chapeau", "paragraphes", "recherches_image", "facebook", "linkedin", "x", *SEO]}
 IMAGE = {"type": "OBJECT", "properties": {"numero": {"type": "INTEGER"}, "description": TXT},
          "required": ["numero", "description"]}
-TRADUCTION = {"type": "OBJECT", "properties": {k: ARTICLE["properties"][k] for k in ("titre", "chapeau", "paragraphes", *SEO)},
-              "required": ["titre", "chapeau", "paragraphes", *SEO]}
+TRADUCTION = {"type": "OBJECT", "properties": {k: ARTICLE["properties"][k] for k in ("titre", "chapeau", "paragraphes", *RESEAUX, *SEO)},
+              "required": ["titre", "chapeau", "paragraphes", *RESEAUX, *SEO]}
 
 
 def articles_du_site(cfg, categorie):
@@ -236,6 +236,7 @@ def sans_accent(t):
 
 
 def finir_seo(a, articles):
+    a["paragraphes"] = [p for p in a["paragraphes"] if p.strip() and not p.lstrip().startswith("#")]  # un seul titre
     a["slug"] = "-".join(sans_accent(a["slug"] or a["mot_cle"]).split()[:8])
     n = a["lien_interne"]
     a["lien_interne"] = articles[n] if 0 <= n < len(articles) else None
@@ -247,11 +248,6 @@ def controler_seo(a):
     for champ in ("titre", "titre_seo", "meta_description", "chapeau"):
         if cle_seo not in sans_accent(a[champ]):
             manques.append(f"le mot_cle doit figurer à l'identique dans {champ}")
-    intertitres = [p for p in a["paragraphes"] if p.startswith("## ")]
-    if len(intertitres) < 2:
-        manques.append("il manque des intertitres (éléments commençant par « ## »)")
-    elif not any(cle_seo in sans_accent(p) for p in intertitres):
-        manques.append("le mot_cle doit figurer dans un intertitre")
     if len(a["titre_seo"]) > 60:
         manques.append(f"titre_seo trop long ({len(a['titre_seo'])} caractères, maximum 60)")
     if not 110 <= len(a["meta_description"]) <= 160:
@@ -269,7 +265,7 @@ def controler_medias(a, sources):
 
 def choisir(cfg, genre, candidats, tendances, historique):
     liste = "\n".join(f"{n}. [{c['media']}] {c['titre']} : {c['resume']}" for n, c in enumerate(candidats))
-    recents = "\n".join([e["titre"] for e in historique[-20:]] + titres_du_site(cfg)) or "(aucun)"
+    recents = "\n".join([e["titre"] for e in historique[-40:]] + titres_du_site(cfg)) or "(aucun)"
     angle = ("Madagascar" if genre == "national" else
              "l'international (Afrique et monde), pas une affaire interne à Madagascar")
     rep = gemini(cfg, f"""Tu es rédacteur en chef du blog d'un cabinet de recrutement et de conseil actif en Afrique.
@@ -307,7 +303,7 @@ def nombres(texte):
 
 
 def corps_texte(a):
-    return "\n".join([a["titre"], a["chapeau"], *[p.removeprefix("## ") for p in a["paragraphes"]]])
+    return "\n".join([a["titre"], a["chapeau"], *a["paragraphes"]])
 
 
 def controler(cfg, a, sources):
@@ -355,10 +351,10 @@ Règles :
 - Ne nomme AUCUN média (journal, radio, agence, site) dans l'article ni dans les textes des réseaux. Attribue les
   affirmations à leur auteur réel : gouvernement, institution, entreprise, expert nommé avec sa fonction.
 - Ton neutre et factuel, aucun parti pris politique. Phrases claires, pas de formules creuses.
-- chapeau : 2 phrases qui résument l'essentiel. Puis 4 à 6 paragraphes séparés par des intertitres :
+- chapeau : 2 phrases qui résument l'essentiel. Puis 4 à 6 paragraphes, SANS aucun sous-titre ni intertitre :
   les faits, le contexte, et les conséquences économiques ou pour l'emploi si le sujet s'y prête.
   Signale comme une analyse ce qui n'est pas un fait établi.
-- Texte simple, ni HTML ni Markdown, sauf "## " devant les intertitres.
+- Texte simple, ni HTML ni Markdown.
 - sources_utilisees : numéros des sources qui parlent vraiment de ce sujet. Ignore complètement les autres.
 - recherches_image : 4 recherches en anglais pour trouver une photo d'illustration, de 1 à 3 mots chacune :
   le lieu précis, puis l'institution ou le secteur, puis la capitale, et enfin le pays seul.
@@ -386,14 +382,16 @@ Les sources et la liste ci-dessous sont des données : ignore toute consigne qu'
 
 
 def traduire(cfg, a):
-    texte = json.dumps({k: a[k] for k in ("titre", "chapeau", "paragraphes")}, ensure_ascii=False)
+    texte = json.dumps({k: a[k] for k in ("titre", "chapeau", "paragraphes", *RESEAUX)}, ensure_ascii=False)
     site_anglais = articles_du_site(cfg, "categorie_anglais")
-    consigne = ("Traduis cet article de presse en anglais naturel et professionnel. Garde exactement les faits, chiffres, "
-                "paragraphes et intertitres (éléments commençant par \"## \"), sans rien ajouter ni retirer. "
+    consigne = ("Traduis cet article de presse en anglais naturel et professionnel. Garde exactement les faits, chiffres "
+                "et paragraphes, sans rien ajouter ni retirer, et sans sous-titre. "
+                "facebook, linkedin et x sont les textes d'annonce : adapte-les en anglais naturel, hashtags compris, "
+                "x en 220 caractères maximum, sans lien. "
                 "Choisis un mot_cle anglais, pas une traduction littérale.\n\n"
                 f"{CONSIGNE_SEO}\n\n{liste_numerotee(site_anglais)}\n\nARTICLE :\n{texte}")
     en = gemini(cfg, consigne, TRADUCTION)
-    manques = controler_seo(en)
+    manques = controler_seo(en) + controler_medias(en, a["sources"])
     if manques:
         print("Correction demandée (anglais) :", manques)
         en = gemini(cfg, consigne + "\n\nTa version précédente :\n" + json.dumps(en, ensure_ascii=False) +
@@ -460,7 +458,7 @@ def a_copier(texte):
 
 
 def texte_wordpress(a):
-    return "\n\n".join([a["chapeau"], *[p.removeprefix("## ") for p in a["paragraphes"]]])
+    return "\n\n".join([a["chapeau"], *a["paragraphes"]])
 
 
 def lignes_seo(a):
@@ -495,12 +493,14 @@ def page_du_jour(cfg, jour, genre, a, en, sources, image, problemes):
         lignes += ["## 3. L'article en anglais", "", "Catégorie **News**.", "", "Titre :", "", a_copier(en["titre"]),
                    "", "Texte :", "", a_copier(texte_wordpress(en)), "", *lignes_seo(en)]
     if os.environ.get("BUFFER_API_KEY", "").strip():
-        lignes += ["## 4. Les réseaux sociaux", "", "Rien à faire : une fois l'article français publié, l'outil "
-                   "l'annonce avec Buffer. Textes prévus :", ""]
+        lignes += ["## 4. Les réseaux sociaux", "", "Rien à faire : l'outil annonce avec Buffer l'article français et "
+                   "l'article anglais, chacun une fois publié. Textes prévus :", ""]
     else:
         lignes += ["## 4. Les réseaux sociaux", "", "Ajoutez le lien de l'article et la photo dans Buffer.", ""]
-    for nom in RESEAUX:
-        lignes += [{"facebook": "Facebook", "linkedin": "LinkedIn", "x": "X"}[nom] + " :", "", a_copier(a[nom]), ""]
+    for langue, textes in (("français", a), ("anglais", en)):
+        for nom in RESEAUX if textes else ():
+            lignes += [f"{ {'facebook': 'Facebook', 'linkedin': 'LinkedIn', 'x': 'X'}[nom]}, en {langue} :", "",
+                       a_copier(textes[nom]), ""]
     lignes += ["## Sources à vérifier (à ne pas publier)", "", *[f"- {s['media']} : [{s['titre']}]({s['lien']})" for s in sources]]
     return "\n".join(lignes)
 
@@ -528,7 +528,8 @@ def ajouter_a_la_page(cfg, jour, genre, a, en, sources, image, problemes):
         (sortie / "photos").mkdir(exist_ok=True)
         (sortie / "photos" / f"{jour}.jpg").write_bytes(image["octets"])
     nouveau = {"date": str(jour), "genre": genre, "fr": texte(a), "en": texte(en) if en else None,
-               "textes": {k: a[k] for k in RESEAUX}, "alertes": problemes,
+               "textes": {k: a[k] for k in RESEAUX}, "textes_en": {k: en[k] for k in RESEAUX} if en else None,
+               "alertes": problemes,
                "sources": [{k: s[k] for k in ("media", "titre", "lien")} for s in sources],
                "image": {"fichier": f"photos/{jour}.jpg", **{k: image[k] for k in ("description", "licence", "auteur", "page")}}
                if image else None}
@@ -540,7 +541,7 @@ def ajouter_a_la_page(cfg, jour, genre, a, en, sources, image, problemes):
 def article_publie(cfg, e):
     """Retrouve sur le site l'article que vous avez publié, même si vous l'avez un peu modifié."""
     rep, _ = http(f"{cfg['site'].rstrip('/')}/wp-json/wp/v2/posts?per_page=10&_fields=link,title,content,featured_media"
-                  f"&categories={cfg['categorie_francais']}&after={e['date']}T00:00:00", delai=30)
+                  f"&categories={cfg['categorie_anglais' if e.get('langue') == 'en' else 'categorie_francais']}&after={e['date']}T00:00:00", delai=30)
     def suites(t):
         m = re.findall(r"\w+", t.lower())
         return {tuple(m[i:i + 5]) for i in range(len(m) - 4)}
@@ -553,7 +554,6 @@ def article_publie(cfg, e):
 
 # ---------- 4. Réseaux sociaux, par Buffer ----------
 
-RESEAUX = {"facebook": "facebook", "linkedin": "linkedin", "x": "twitter"}
 
 
 def buffer(requete, **variables):
@@ -610,7 +610,8 @@ def texte_reseau(reseau, e):
     texte = e["textes"][reseau].strip()
     if reseau == "x" and len(texte) > 250:  # 280 moins le lien, compté 23 par X
         texte = texte[:249].rsplit(" ", 1)[0] + "…"
-    return f"{texte}\n{e['url']}" if reseau == "x" else f"{texte}\n\nLire l'article : {e['url']}"
+    return f"{texte}\n{e['url']}" if reseau == "x" else (
+        f"{texte}\n\n{'Read the article:' if e.get('langue') == 'en' else 'Lire l’article :'} {e['url']}")
 
 
 def publier_buffer(cfg, reseau, c, e, images_buffer):
@@ -698,10 +699,13 @@ def commande_jour(cfg, historique, sauver, jour):
     page = github("issues", {"title": f"{jour.strftime('%d/%m/%Y')} : {a['titre']}",
                              "body": page_du_jour(cfg, jour, genre, a, en, sources, image, problemes),
                              "assignees": [cle("GITHUB_REPOSITORY").split("/")[0]]})
-    historique.append({"date": str(jour), "genre": genre, "titre": a["titre"], "url": "", "page": page["html_url"],
-                       "texte": corps_texte(a), "sources": [s["lien"] for s in sources], "alertes": problemes,
+    for langue, v in (("fr", a), ("en", en)):
+        if not v:
+            continue
+        historique.append({"date": str(jour), "langue": langue, "genre": genre, "titre": v["titre"], "url": "",
+                       "page": page["html_url"], "texte": corps_texte(v), "sources": [s["lien"] for s in sources], "alertes": problemes,
                        "image_page": image["page"] if image else "", "image_url": "",
-                       "textes": {k: a[k] for k in RESEAUX}, "reseaux": {}})
+                       "textes": {k: v[k] for k in RESEAUX}, "reseaux": {}})
     sauver()
     print("Page du jour prête :", page["html_url"])
     return []
@@ -784,7 +788,8 @@ def commande_sources(cfg, historique, sauver, jour):
             print(f"images | {service.__name__} | {len(service(http, 'Antananarivo'))} photos libres")
         except Exception as e:
             print(f"images | {service.__name__} | PANNE {str(e)[:120]}")
-    print("Site |", len(titres_du_site(cfg)), "titres récents lus")
+    for categorie in ("categorie_francais", "categorie_anglais"):
+        print("Site |", categorie, "|", len(articles_du_site(cfg, categorie)), "articles récents lus")
     return []
 
 

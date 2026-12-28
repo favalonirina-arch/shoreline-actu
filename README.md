@@ -11,8 +11,8 @@ Chaque matin, l'outil lit la presse, choisit une actualité économique ou géop
 2. Relisez l'article : les faits, les chiffres, l'orthographe.
 3. Téléchargez la photo, puis copiez le titre et le texte dans WordPress avec les boutons **Copier**. Publiez.
 4. Réseaux sociaux :
-   - **avec la clé Buffer**, l'outil repère votre article sur le site et l'annonce avec la photo, en général dans les 2 heures, entre 9h47 et 19h47 ;
-   - **sans clé**, copiez les trois textes dans Buffer.
+   - **avec la clé Buffer**, l'outil repère vos articles français et anglais sur le site et annonce chacun dans sa langue, avec la photo, en général dans les 2 heures, entre 9h47 et 19h47 ;
+   - **sans clé**, copiez les textes dans Buffer.
 
 L'annonce automatique fonctionne même si vous retouchez l'article. Si vous le réécrivez presque entièrement, l'outil ne le reconnaît plus.
 
