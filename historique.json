@@ -86,7 +86,7 @@
   "langue": "en",
   "genre": "national",
   "titre": "Madagascar: Progress on Electoral Roll Revision and Referendum Schedule",
-  "url": "",
+  "url": "https://www.shoreline-talent.com/en/madagascar-progress-on-electoral-roll-revision-and-referendum-schedule/",
   "page": "https://github.com/favalonirina-arch/shoreline-actu/issues/3",
   "texte": "Madagascar: Progress on Electoral Roll Revision and Referendum Schedule\nLaunched on July 28, 2026, the electoral roll revision in Madagascar reaches a key milestone with over 10 million registered voters recorded by the end of December. Concurrently, the Independent National Electoral Commission sets a five-month technical timeframe following the national dialogue to organize the constitutional referendum.\nAs of December 23, 2026, the Independent National Electoral Commission counts 10,036,000 registered citizens as part of the undertaking initiated on July 28, 2026. The body sets the target of reaching 13 million voters by the complete completion of operations scheduled for April 25, 2027. The field census phase will conclude on January 10, 2027, before a provisional closure of the file scheduled for February 9, 2027. While the electorate stood at 12,078,427 people in 2025, a 4.03% increase would statistically bring this total to around 12.5 million citizens.\nDuring a speech delivered in Alarobia at the closing of a training session on disinformation, the president of the Independent National Electoral Commission, Thierry Rakotonarivo, revealed the existence of anomalies in several districts. Numbers allegedly were artificially inflated in an attempt to alter the distribution of parliamentary seats. The institution has undertaken rectifications, recalling furthermore that decree No. 2024-582 sets this parliamentary allocation based on the total number of inhabitants and not according to registered voters.\nTo bridge the gap of nearly three million missing registrations, the registration teams are stepping up their efforts in administrations, mining sites, and places of worship. The online registration platform has also been relaunched following a preventive suspension motivated by cyberattack threats, although public engagement, particularly among young people, remains limited. Registration on the file remains essential to exercise the right to vote, represent a candidate, or initiate litigation proceedings.\nAlongside the census operations, Thierry Rakotonarivo detailed the schedule relating to the future constitutional referendum during a press conference. He estimates at five months the minimum technical timeframe necessary between the end of the national dialogues led by the Christian Council of Churches and the holding of the ballot. This period includes one month for drafting the project, one month dedicated to institutional transmissions between the Government Council, the Council of Ministers, and the National Assembly, two months for popularizing the texts, and one month for the official campaign.\nAccording to the electoral institution's analysis, if the dialogue process concludes in May 2027 as announced by the Christian Council of Churches, the public consultation cannot take place before November 2027. This schedule, however, remains subject to extension if the synthesis of citizen proposals requires longer drafting time or if several draft Constitutions are submitted to the voters' arbitration.",
   "sources": [
@@ -95,12 +95,28 @@
   ],
   "alertes": [],
   "image_page": "https://commons.wikimedia.org/wiki/File:Rova_Manjakamiadana,_Antananarivo_Madagascar.jpg",
-  "image_url": "",
+  "image_url": "https://www.shoreline-talent.com/wp-content/uploads/2026/12/refonte-de-la-liste-electorale-madagascar-1.jpg",
   "textes": {
    "facebook": "Madagascar has surpassed the milestone of 10 million registered voters as part of the revision of its electoral roll. The Electoral Commission also clarifies the schedule providing for a referendum by November 2027 at the earliest. Discover all the details of these institutional announcements. #Madagascar #Elections",
    "linkedin": "The institutional process is accelerating in Madagascar with more than 10 million citizens already registered on the electoral rolls. The Independent National Electoral Commission continues to correct anomalies and specifies the referendum schedule, estimating a minimum five-month period after the national dialogues. How are economic actors viewing this political transition? #Madagascar #Governance #Elections",
    "x": "In Madagascar, the electoral roll revision exceeds 10 million registered voters. The CENI announces a 5-month technical delay between the end of the dialogues and the constitutional referendum. #Madagascar"
   },
-  "reseaux": {}
+  "reseaux": {
+   "facebook": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b33edb58c7ad6599fdc70ac"
+   },
+   "linkedin": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b33edba8c7ad6599fdc70d5"
+   },
+   "x": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b33edc5f825697b225859b9"
+   }
+  }
  }
 ]
