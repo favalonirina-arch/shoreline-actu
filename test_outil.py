@@ -116,6 +116,17 @@ class Test(unittest.TestCase):
         FAUX["publie_en"] = FAUX["publie"]; self.lancer("suivi"); self.assertEqual(len(self.sociaux()), 3)
         self.assertEqual(sum("Read the article: https://site/en" in a["text"] for a in FAUX["annonces"]), 2)
         self.assertFalse(any("Lire l" in a["text"] for a in FAUX["annonces"]))
+    def test_guet(self):
+        self.env.update(GUET_PAUSE="0.2", GUET_DUREE="1"); self.assertIn("Rien à attendre", self.lancer("guet").stdout)
+        self.lancer("jour"); r = self.lancer("guet"); self.assertIn("pas encore publié", r.stdout); self.assertEqual((r.returncode, self.sociaux()), (0, []))
+        texte = "".join(f"<p>{x}</p>" for x in json.loads((self.d / "h.json").read_text())[0]["texte"].split("\n"))
+        self.env["GUET_DUREE"] = "20"; threading.Timer(2, lambda: FAUX.update(publie_en=texte)).start()  # publié pendant la veille
+        r = self.lancer("guet"); self.assertIn("Article du jour annoncé", r.stdout, r.stderr); self.assertEqual(len(self.sociaux()), 3)
+        self.lancer("guet"); self.assertEqual(len(self.sociaux()), 3)
+    def test_guet_buffer_refuse(self):
+        self.env.update(GUET_PAUSE="0.1", GUET_DUREE="5"); FAUX["panne_linkedin"] = True; self.publier(); r = self.lancer("guet")
+        self.assertNotEqual(r.returncode, 0); self.assertEqual(self.sociaux(), ["facebook", "twitter"])
+        FAUX["panne_linkedin"] = False; self.assertEqual(self.lancer("guet").returncode, 0); self.assertEqual(len(self.sociaux()), 3)
     def test_sans_buffer(self):
         self.env["BUFFER_API_KEY"] = ""; r = self.publier(); self.assertEqual((r.returncode, self.sociaux()), (0, []))
         self.assertIn("dans Buffer", FAUX["pages"][0]["body"])

@@ -11,7 +11,7 @@ Chaque matin, l'outil lit la presse, choisit une actualité économique ou géop
 2. Relisez l'article : les faits, les chiffres, l'orthographe.
 3. Téléchargez la photo, puis copiez le titre et le texte dans WordPress avec les boutons **Copier**. Publiez.
 4. Réseaux sociaux :
-   - **avec la clé Buffer**, l'outil repère votre article anglais (catégorie News) et l'annonce en anglais, avec la photo, en général dans les 2 heures, entre 9h47 et 19h47 ;
+   - **avec la clé Buffer**, l'outil repère votre article anglais (catégorie News) et l'annonce en anglais, avec la photo, en général dans les 2 minutes qui suivent la publication. Relisez donc bien avant de publier ;
    - **sans clé**, copiez les textes dans Buffer.
 
 L'annonce automatique fonctionne même si vous retouchez l'article. Si vous le réécrivez presque entièrement, l'outil ne le reconnaît plus.
@@ -34,4 +34,4 @@ Si Buffer contient plusieurs comptes du même réseau, indiquez le nom ou le typ
 
 ## Lancer à la main
 
-Onglet **Actions > Actualité quotidienne > Run workflow** : `jour` (page du jour), `essai` (aperçu sans rien créer), `suivi` (annonces), `sources` (vérifie les journaux et les photos), `buffer` (vérifie les comptes Buffer sans publier).
+Onglet **Actions > Actualité quotidienne > Run workflow** : `jour` (page du jour), `essai` (aperçu sans rien créer), `guet` (surveille le site et annonce dès la publication), `suivi` (un seul contrôle), `sources` (vérifie les journaux et les photos), `buffer` (vérifie les comptes Buffer sans publier).

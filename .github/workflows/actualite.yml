@@ -2,29 +2,33 @@ name: Actualité quotidienne
 on:
   schedule:
     - cron: "17 4 * * *"      # 7h17 à Madagascar : article du jour
-    - cron: "47 6-16/2 * * *" # 9h47 à 19h47, toutes les 2 h : annonces sur les réseaux
+    - cron: "47 5-18 * * *"   # chaque heure : relance la surveillance du site si elle est arrêtée
   workflow_dispatch:
     inputs:
       commande:
         description: "Que faire ?"
         type: choice
-        options: [essai, jour, suivi, sources, buffer, verifier]
+        options: [essai, jour, guet, suivi, sources, buffer, verifier]
 permissions:
   contents: write
+  actions: write
   issues: write
   pages: write
   id-token: write
-concurrency: actualite
+# Une seule exécution à la fois pour ce qui écrit ou publie ; les vérifications n'attendent pas la surveillance.
+concurrency: ${{ contains(fromJSON('["essai","sources","buffer","verifier"]'), inputs.commande) && 'lecture' || 'actualite' }}
 jobs:
   actualite:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main  # toujours le dernier historique, pour ne jamais annoncer deux fois
       - name: Lancer l'outil
         env:
           PYTHONUNBUFFERED: "1"
-          COMMANDE: ${{ inputs.commande || (github.event.schedule == '17 4 * * *' && 'jour') || 'suivi' }}
+          COMMANDE: ${{ inputs.commande || (github.event.schedule == '17 4 * * *' && 'jour') || 'guet' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
@@ -47,10 +51,15 @@ jobs:
           git config user.email "actu-bot@users.noreply.github.com"
           git add historique.json
           for f in photos articles.json page-du-jour.html; do [ ! -e "$f" ] || git add "$f"; done
-          git diff --cached --quiet || { git commit -m "Historique"; git push; }
+          git diff --cached --quiet || { git commit -m "Historique"; for n in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1; }
+      - name: Lancer la surveillance du site
+        if: success() && (inputs.commande == 'jour' || github.event.schedule == '17 4 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run actualite.yml --ref main -f commande=guet
   page:
     needs: actualite
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 4 * * *'
+    if: (github.event_name == 'workflow_dispatch' && inputs.commande != 'guet' && inputs.commande != 'suivi') || github.event.schedule == '17 4 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

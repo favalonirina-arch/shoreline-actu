@@ -3,6 +3,7 @@
 
   python outil.py jour     cherche l'actualité, rédige et prépare la page du jour
   python outil.py suivi    annonce sur les réseaux les articles que vous avez publiés
+  python outil.py guet     surveille le site chaque minute et annonce dès la publication
   python outil.py sources  vérifie les journaux et les banques d'images, sans IA
   python outil.py essai    fait tout le travail mais n'envoie rien (écrit apercu.md)
 
@@ -30,6 +31,8 @@ GITHUB = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 BUFFER = os.environ.get("BUFFER_BASE", "https://api.buffer.com")
 BUFFER_DEPOT = os.environ.get("BUFFER_DEPOT_BASE", "https://uploads.buffer.com")
 MAX_ESSAIS = 3
+GUET_PAUSE = float(os.environ.get("GUET_PAUSE", 60))  # secondes entre deux regards
+GUET_DUREE = float(os.environ.get("GUET_DUREE", 5 * 3600))  # GitHub coupe à 6 h, la veille suivante prend le relais
 
 
 class Incertain(Exception):
@@ -541,7 +544,7 @@ def ajouter_a_la_page(cfg, jour, genre, a, en, sources, image, problemes):
 def article_publie(cfg, e):
     """Retrouve sur le site l'article que vous avez publié, même si vous l'avez un peu modifié."""
     rep, _ = http(f"{cfg['site'].rstrip('/')}/wp-json/wp/v2/posts?per_page=10&_fields=link,title,content,featured_media"
-                  f"&categories={cfg['categorie_anglais' if e.get('langue') == 'en' else 'categorie_francais']}&after={e['date']}T00:00:00", delai=30)
+                  f"&categories={cfg['categorie_anglais' if e.get('langue') == 'en' else 'categorie_francais']}&after={e['date']}T00:00:00&_={int(time.time())}", delai=30)
     def suites(t):
         m = re.findall(r"\w+", t.lower())
         return {tuple(m[i:i + 5]) for i in range(len(m) - 4)}
@@ -737,6 +740,28 @@ def commande_suivi(cfg, historique, sauver, jour):
     return echecs
 
 
+def commande_guet(cfg, historique, sauver, jour):
+    """Reste à l'écoute tant que l'article du jour n'est pas annoncé, puis s'arrête."""
+    fin, pannes = time.monotonic() + GUET_DUREE, 0
+    du_jour = [e for e in historique if e["date"] == str(jour) and e.get("langue", "fr") in cfg["langues_annonces"]]
+    while True:
+        echecs = commande_suivi(cfg, historique, sauver, jour)
+        # Buffer a refusé : on s'arrête en erreur, la veille suivante réessaiera plus tard.
+        if echecs and any(e["url"] and any(r["etat"] != "envoye" for n, r in e["reseaux"].items() if cfg["reseaux"].get(n))
+                          for e in historique):
+            return echecs
+        pannes = pannes + 1 if echecs else 0
+        if pannes >= 10:  # site injoignable dix fois de suite
+            return echecs
+        if not os.environ.get("BUFFER_API_KEY", "").strip() or (not echecs and all(e["url"] for e in du_jour)):
+            print("Rien à attendre." if not du_jour else "Article du jour annoncé.")
+            return []
+        if time.monotonic() + GUET_PAUSE > fin or datetime.now(MADAGASCAR).date() != jour:
+            print("Fin de cette veille : article pas encore publié.")
+            return echecs
+        time.sleep(GUET_PAUSE)
+
+
 def commande_essai(cfg, historique, sauver, jour):
     genre, a, sources, problemes = preparer(cfg, jour, historique)
     corps = "\n\n".join(a["paragraphes"])
@@ -808,7 +833,7 @@ def commande_sources(cfg, historique, sauver, jour):
 
 
 def main():
-    commandes = {"jour": commande_jour, "suivi": commande_suivi, "essai": commande_essai, "sources": commande_sources,
+    commandes = {"jour": commande_jour, "suivi": commande_suivi, "guet": commande_guet, "essai": commande_essai, "sources": commande_sources,
                  "buffer": commande_buffer, "verifier": commande_verifier}
     if len(sys.argv) != 2 or sys.argv[1] not in commandes:
         sys.exit(__doc__)
