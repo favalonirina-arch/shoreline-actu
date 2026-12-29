@@ -1,5 +1,85 @@
 [
  {
+  "date": "2026-12-29",
+  "genre": "national",
+  "fr": {
+   "titre": "Madagascar : avancées de la refonte de la liste électorale et calendrier du référendum",
+   "chapeau": "Engagée depuis le 28 juillet 2026, la refonte de la liste électorale à Madagascar franchit une étape clé avec plus de 10 millions d'inscrits recensés à la fin du mois de décembre. En parallèle, la Commission électorale nationale indépendante fixe à cinq mois le délai technique indispensable après la concertation nationale pour organiser le référendum constitutionnel.",
+   "paragraphes": [
+    "Au 23 décembre 2026, la Commission électorale nationale indépendante comptabilise 10 036 000 citoyens inscrits dans le cadre du chantier entamé le 28 juillet 2026. L'organisme affiche l'objectif d'atteindre 13 millions d'électeurs d'ici l'achèvement complet des opérations prévu le 25 avril 2027. La phase de recensement sur le terrain s'achèvera le 10 janvier 2027, avant un arrêtage provisoire du fichier programmé le 9 février 2027. Alors que le corps électoral s'élevait à 12 078 427 personnes en 2025, une progression de 4,03 % porterait statistiquement ce total à environ 12,5 millions de citoyens.",
+    "Lors d'une intervention déroulée à Alarobia à l'occasion de la clôture d'une formation sur la désinformation, le président de la Commission électorale nationale indépendante, Thierry Rakotonarivo, a révélé l'existence d'anomalies dans plusieurs districts. Des effectifs auraient été gonflés artificiellement afin de chercher à modifier la répartition des sièges de députés. L'institution a entrepris des rectifications, rappelant par ailleurs que le décret n°2024-582 fixe cette attribution parlementaire selon le nombre total d'habitants et non en fonction des électeurs enregistrés.",
+    "Afin de combler l'écart de près de trois millions d'inscriptions manquantes, les équipes d'enregistrement intensifient leurs démarches dans les administrations, les sites d'exploitation minière et les lieux de culte. La plateforme d'inscription en ligne a également été relancée après une suspension préventive motivée par des menaces de cyberattaques, bien que l'adhésion de la population, particulièrement des jeunes, demeure limitée. L'inscription au fichier demeure indispensable pour exercer le droit de vote, représenter un candidat ou engager des démarches contentieuses.",
+    "En parallèle des opérations de recensement, Thierry Rakotonarivo a détaillé le calendrier relatif au futur référendum constitutionnel lors d'une conférence de presse. Il estime à cinq mois le délai technique minimal nécessaire entre la fin des concertations nationales menées par le Conseil œcuménique des Églises chrétiennes et le déroulement du scrutin. Cette période comprend un mois de rédaction du projet, un mois consacré aux transmissions institutionnelles entre le Conseil de gouvernement, le Conseil des ministres et l'Assemblée nationale, deux mois de vulgarisation des textes puis un mois de campagne officielle.",
+    "Selon l'analyse de l'institution électorale, si le processus de concertation s'achève en mai 2027 comme l'annonce le Conseil œcuménique des Églises chrétiennes, la consultation populaire ne pourra pas intervenir avant le mois de novembre 2027. Ce calendrier reste toutefois susceptible de s'allonger si la synthèse des propositions citoyennes requiert un temps de rédaction supérieur ou si plusieurs projets de Constitution sont soumis à l'arbitrage des électeurs."
+   ],
+   "mot_cle": "refonte de la liste électorale",
+   "mots_cles": [
+    "Commission électorale nationale indépendante",
+    "Madagascar",
+    "Thierry Rakotonarivo",
+    "référendum constitutionnel",
+    "Conseil œcuménique des Églises chrétiennes"
+   ],
+   "titre_seo": "Refonte de la liste électorale à Madagascar : les faits",
+   "meta_description": "La refonte de la liste électorale franchit les 10 millions d'inscrits à Madagascar alors que la CENI précise le calendrier référendaire.",
+   "slug": "refonte-de-la-liste-electorale-madagascar",
+   "lien_interne": null
+  },
+  "en": {
+   "titre": "Madagascar: Progress on Electoral Roll Revision and Referendum Schedule",
+   "chapeau": "Launched on July 28, 2026, the electoral roll revision in Madagascar reaches a key milestone with over 10 million registered voters recorded by the end of December. Concurrently, the Independent National Electoral Commission sets a five-month technical timeframe following the national dialogue to organize the constitutional referendum.",
+   "paragraphes": [
+    "As of December 23, 2026, the Independent National Electoral Commission counts 10,036,000 registered citizens as part of the undertaking initiated on July 28, 2026. The body sets the target of reaching 13 million voters by the complete completion of operations scheduled for April 25, 2027. The field census phase will conclude on January 10, 2027, before a provisional closure of the file scheduled for February 9, 2027. While the electorate stood at 12,078,427 people in 2025, a 4.03% increase would statistically bring this total to around 12.5 million citizens.",
+    "During a speech delivered in Alarobia at the closing of a training session on disinformation, the president of the Independent National Electoral Commission, Thierry Rakotonarivo, revealed the existence of anomalies in several districts. Numbers allegedly were artificially inflated in an attempt to alter the distribution of parliamentary seats. The institution has undertaken rectifications, recalling furthermore that decree No. 2024-582 sets this parliamentary allocation based on the total number of inhabitants and not according to registered voters.",
+    "To bridge the gap of nearly three million missing registrations, the registration teams are stepping up their efforts in administrations, mining sites, and places of worship. The online registration platform has also been relaunched following a preventive suspension motivated by cyberattack threats, although public engagement, particularly among young people, remains limited. Registration on the file remains essential to exercise the right to vote, represent a candidate, or initiate litigation proceedings.",
+    "Alongside the census operations, Thierry Rakotonarivo detailed the schedule relating to the future constitutional referendum during a press conference. He estimates at five months the minimum technical timeframe necessary between the end of the national dialogues led by the Christian Council of Churches and the holding of the ballot. This period includes one month for drafting the project, one month dedicated to institutional transmissions between the Government Council, the Council of Ministers, and the National Assembly, two months for popularizing the texts, and one month for the official campaign.",
+    "According to the electoral institution's analysis, if the dialogue process concludes in May 2027 as announced by the Christian Council of Churches, the public consultation cannot take place before November 2027. This schedule, however, remains subject to extension if the synthesis of citizen proposals requires longer drafting time or if several draft Constitutions are submitted to the voters' arbitration."
+   ],
+   "mot_cle": "electoral roll revision",
+   "mots_cles": [
+    "Independent National Electoral Commission",
+    "Thierry Rakotonarivo",
+    "Christian Council of Churches",
+    "Alarobia",
+    "National Assembly"
+   ],
+   "titre_seo": "Madagascar: Electoral Roll Revision and Referendum Schedule",
+   "meta_description": "Launched on July 28, 2026, the electoral roll revision in Madagascar reaches over 10 million registered voters by December.",
+   "slug": "madagascar-electoral-roll-revision-referendum",
+   "lien_interne": null
+  },
+  "textes": {
+   "facebook": "Madagascar franchit le cap des 10 millions d'inscrits dans le cadre de la refonte de son fichier électoral. La Commission électorale précise également le calendrier prévoyant un référendum au plus tôt en novembre 2027. Découvrez tous les détails de ces annonces institutionnelles. #Madagascar #Elections",
+   "linkedin": "Le processus institutionnel s'accélère à Madagascar avec plus de 10 millions de citoyens déjà inscrits sur les listes électorales. La Commission électorale nationale indépendante poursuit la correction des anomalies et précise le calendrier référendaire, estimant à cinq mois le délai minimum après les concertations nationales. Comment les acteurs économiques appréhendent-ils cette transition politique ? #Madagascar #Gouvernance #Elections",
+   "x": "À Madagascar, la refonte de la liste électorale dépasse 10 millions d'inscrits. La CENI annonce un délai technique de 5 mois entre la fin des concertations et le référendum constitutionnel. #Madagascar"
+  },
+  "textes_en": {
+   "facebook": "Madagascar has surpassed the milestone of 10 million registered voters as part of the revision of its electoral roll. The Electoral Commission also clarifies the schedule providing for a referendum by November 2027 at the earliest. Discover all the details of these institutional announcements. #Madagascar #Elections",
+   "linkedin": "The institutional process is accelerating in Madagascar with more than 10 million citizens already registered on the electoral rolls. The Independent National Electoral Commission continues to correct anomalies and specifies the referendum schedule, estimating a minimum five-month period after the national dialogues. How are economic actors viewing this political transition? #Madagascar #Governance #Elections",
+   "x": "In Madagascar, the electoral roll revision exceeds 10 million registered voters. The CENI announces a 5-month technical delay between the end of the dialogues and the constitutional referendum. #Madagascar"
+  },
+  "alertes": [],
+  "sources": [
+   {
+    "media": "Madagascar-Tribune",
+    "titre": "CENI : plus de 10 millions d'électeurs recensés, des irrégularités relevées",
+    "lien": "https://www.madagascar-tribune.com/CENI-plus-de-10-millions-d-electeurs-recenses-des-irregularites-relevees.html"
+   },
+   {
+    "media": "2424.mg",
+    "titre": "VIE DE LA NATION – La Ceni estime qu’il faut un délai de cinq mois entre la fin de la concertation nationale et le référendum constitutionnel",
+    "lien": "https://www.2424.mg/vie-de-la-nation-la-ceni-estime-quil-faut-un-delai-de-cinq-mois-entre-la-fin-de-la-concertation-nationale-et-le-referendum-constitutionnel"
+   }
+  ],
+  "image": {
+   "fichier": "photos/2026-12-29.jpg",
+   "description": "Le palais de la Reine (Rova Manjakamiadana) situé à Antananarivo, à Madagascar.",
+   "licence": "CC0",
+   "auteur": "Tsiterilalana",
+   "page": "https://commons.wikimedia.org/wiki/File:Rova_Manjakamiadana,_Antananarivo_Madagascar.jpg"
+  }
+ },
+ {
   "date": "2026-12-28",
   "genre": "international",
   "fr": {
