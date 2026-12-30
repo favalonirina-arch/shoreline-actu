@@ -147,7 +147,7 @@
   "langue": "en",
   "genre": "international",
   "titre": "The Sudan border crisis threatens regional stability",
-  "url": "",
+  "url": "https://www.shoreline-talent.com/en/the-sudan-border-crisis-threatens-regional-stability/",
   "page": "https://github.com/favalonirina-arch/shoreline-actu/issues/4",
   "texte": "The Sudan border crisis threatens regional stability\nThe Sudan border crisis intensified following major military clashes on December 25, 2026, in Gedaref State. International diplomacy and the Arab League fear a regional escalation that could permanently weaken food security and supply lines.\nThe clashes on December 25, 2026, on the border between Ethiopia and the Sudanese state of Gedaref triggered major diplomatic reactions. The government in Khartoum described Ethiopia as an aggressor state and recalled its ambassador to Addis Ababa. On December 28, 2026, United Nations Secretary-General Antonio Guterres called for an immediate end to cross-border attacks, highlighting the danger of a regionalized conflict for civilians. On December 29, 2026, foreign ministers of the Arab League, meeting behind closed doors under the presidency of Tunisia, unanimously condemned the Ethiopian actions and affirmed Sudan's sovereignty.\nAccording to Sudan's Minister of Defense, General Hassan Daoud Kabroun, thousands of Rapid Support Forces paramilitaries conducted offensives from Ethiopian territory with local logistical support. Sudan's representative to the United Nations, Al-Harith Idriss, requested a public meeting of the Security Council on these events. Authorities in Addis Ababa deny any involvement and dispute the presence of bases intended for paramilitary fighters.\nAccording to analysis by Roland Marchal, a researcher at Sciences Po's Center for International Studies, these clashes involve contingents of 5,000 to 6,000 men and are part of a major logistical escalation. The researcher indicates that the Rapid Support Forces benefit from sophisticated equipment such as attack drones funded by the United Arab Emirates, as well as relays in Somalia via Bosaso Airport. Meanwhile, General Abdel Fattah al-Burhan's regular army relies on military or diplomatic support from Egypt, Eritrea, Iran, Turkey, Pakistan, and Russia.\nOn a human and economic level, these hostilities affect a region with a strong agricultural vocation while Sudan continues to face risks of famine. The United Nations Office for the Coordination of Humanitarian Affairs reported that approximately 5,000 civilians fled the town of Gallabat on December 25, 2026, while the city of Gedaref, located 150 kilometers from the border, was already housing 150,000 displaced persons and 50,000 refugees. According to Roland Marchal's analysis, the strategic objective of the operations is to cut the highway between Port Sudan and Khartoum, through which most of the country's imports pass.\nInternational diplomatic officials reiterate that respect for Sudanese territorial sovereignty and an end to foreign interference remain essential to preserving stability in the Horn of Africa and the Red Sea.",
   "sources": [
@@ -157,12 +157,28 @@
   ],
   "alertes": [],
   "image_page": "",
-  "image_url": "",
+  "image_url": "https://www.shoreline-talent.com/wp-content/uploads/2026/12/crise-frontaliere-au-soudan-escalade-regionale.jpg",
   "textes": {
    "facebook": "Recent armed clashes in Gedaref State are stoking fears of a regional conflict and threatening food security. International diplomats call for an immediate end to foreign interference to stabilize the Horn of Africa. #Sudan #Geopolitics",
    "linkedin": "Cross-border violence in the Gedaref region highlights rising geopolitical tensions in the Horn of Africa. The attacks disrupt a major agricultural zone and pose direct risks to strategic supply flows between Port Sudan and the interior. International and regional institutions are multiplying calls for de-escalation. How will this instability impact the region's economic and commercial security? #Geopolitics #Africa #Economy",
    "x": "Escalating military clashes on the Sudan-Ethiopia border are alarming international institutions. Fighting in Gedaref State threatens vital trade routes and food security. #Sudan #HornOfAfrica"
   },
-  "reseaux": {}
+  "reseaux": {
+   "facebook": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b3544b2bb0f54f22d6c6af7"
+   },
+   "linkedin": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b3544b7bb0f54f22d6c6bc8"
+   },
+   "x": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b3544c1bb0f54f22d6c70fa"
+   }
+  }
  }
 ]
