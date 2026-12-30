@@ -34,7 +34,7 @@ class Serveur(BaseHTTPRequestHandler):
             return self.rep({"query": {"pages": pages}})
         if "/media/" in self.path: return self.rep({"source_url": FAUX["base"] + "/photo"})
         if "_fields=title" in self.path: return self.rep([{"title": {"rendered": "D&eacute;j&agrave; vu"}, "link": "https://site/deja"}])
-        if "categories=36" in self.path: return self.rep([{"link": "https://site/en", "title": {"rendered": "E"}, "content": {"rendered": FAUX["publie_en"]}, "featured_media": 55}] if FAUX["publie_en"] else [])
+        if "categories=36" in self.path: return self.rep([{"link": "https://site/en", "title": {"rendered": "E"}, "content": {"rendered": FAUX["publie_en"]}, "featured_media": FAUX["une"]}] if FAUX["publie_en"] else [])
         if "/posts?" in self.path:
             autre = {"link": "https://site/autre", "title": {"rendered": "Autre"}, "content": {"rendered": "<p>rien à voir avec ce sujet du tout aujourd'hui</p>"}, "featured_media": 0}
             return self.rep([autre] + ([{"link": "https://site/article", "title": {"rendered": "Titre changé"}, "content": {"rendered": FAUX["publie"]}, "featured_media": 55}] if FAUX["publie"] else []))
@@ -46,6 +46,7 @@ class Serveur(BaseHTTPRequestHandler):
             if FAUX["muet"] and "gemini-3.5-flash" in self.path: time.sleep(2); return
             if "numero\"" in corps: r = {"numero": FAUX["choix"], "description": "Vue du port"}
             elif "numeros" in corps: r = {"numeros": [0]}
+            elif "recherches\"" in corps: r = {"recherches": ["Toamasina Madagascar"]}
             else:
                 r = {"mot_cle": "port de Toamasina", "mots_cles": ["extension"], "titre_seo": "Port de Toamasina", "meta_description": "Le port de Toamasina " + "s'agrandit " * 10, "slug": "Port de Toamasina été", "lien_interne": 0,
                      "titre": "Toamasina s'agrandit", "chapeau": "Un chantier majeur <b>." + FAUX["ajout"], "sources_utilisees": [0, 9], "recherches_image": ["Toamasina port"], "facebook": "fb", "linkedin": "li (test) #RH", "x": "x " * 200,
@@ -67,7 +68,7 @@ class Test(unittest.TestCase):
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), Serveur)
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         b = f"http://127.0.0.1:{self.srv.server_port}"
-        FAUX.update(base=b, envois=[], chiffre="411", panne_linkedin=False, pages=[], publie="", publie_en="", sans_image=False, choix=0, annonces=[], canaux=[], depot=None, muet=False, longueur=30, ajout="")
+        FAUX.update(base=b, envois=[], chiffre="411", panne_linkedin=False, pages=[], publie="", publie_en="", sans_image=False, choix=0, annonces=[], canaux=[], depot=None, muet=False, une=55, longueur=30, ajout="")
         self.d = Path(tempfile.mkdtemp())
         self.env = {**os.environ, "NO_PROXY": "*", "no_proxy": "*", "PAUSE": "0", "CONFIG": str(self.d / "c.json"), "HISTORIQUE": str(self.d / "h.json"),
                     "GEMINI_BASE": b, "BUFFER_BASE": b + "/buffer", "BUFFER_DEPOT_BASE": b, "GITHUB_API_URL": b, "GITHUB_REPOSITORY": "moi/depot", "SORTIE": str(self.d),
@@ -108,6 +109,10 @@ class Test(unittest.TestCase):
         self.assertLessEqual(len(t.split("\n")[0]) + 24, 280); self.assertTrue(t.endswith("https://site/en"))
         self.assertTrue(all(a["assets"] == [{"image": {"id": "img9"}}] for a in FAUX["annonces"])); self.assertTrue(FAUX["depot"])
         self.assertEqual(FAUX["annonces"][0]["metadata"], {"facebook": {"type": "post"}})
+    def test_sans_image_a_la_une(self):
+        FAUX["une"] = 0; r = self.publier(); self.assertEqual(r.returncode, 0, r.stderr); self.assertTrue(FAUX["depot"])
+        self.assertEqual(FAUX["depot"], next((self.d / "photos").glob("*.jpg")).read_bytes())
+        self.assertTrue(all(a["assets"] for a in FAUX["annonces"]))
     def test_verifier_n_annonce_rien(self):
         self.lancer("jour"); r = self.lancer("verifier"); self.assertIn("(en) : pas trouvé", r.stdout); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual(self.sociaux(), [])
     def test_annonces_en_anglais_seulement(self):
@@ -139,7 +144,14 @@ class Test(unittest.TestCase):
     def test_aucune_image(self):
         for cas in ({"sans_image": True}, {"sans_image": False, "choix": -1}):
             FAUX.update(cas); (self.d / "h.json").unlink(missing_ok=True); r = self.lancer("jour")
-            self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("Aucune photo libre", FAUX["pages"][-1]["body"])
+            self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("visuel créé par l'outil", FAUX["pages"][-1]["body"])
+            self.assertEqual(Image.open(self.d / json.loads((self.d / "articles.json").read_text())[0]["image"]["fichier"]).size, (800, 420))
+    def test_changer_de_photo(self):
+        FAUX["sans_image"] = True; self.lancer("jour"); avant = (self.d / "h.json").read_text()
+        lire = lambda: json.loads((self.d / "articles.json").read_text())[0]
+        FAUX["sans_image"] = False; r = self.lancer("photo"); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual(lire()["image"]["page"], "https://c/port")
+        self.lancer("photo"); self.assertEqual((lire()["image"]["page"], lire()["photos_ecartees"]), ("", ["https://c/port"]))  # jamais deux fois la même
+        self.assertEqual((self.d / "h.json").read_text(), avant)
     def test_cycle(self):
         self.assertEqual(outil.type_du_jour(json.loads((ICI / "config.json").read_text()), date(2026, 12, 29)), "national")
         c = {"debut_cycle": "2026-12-29", "cycle": ["international", "international", "national"]}

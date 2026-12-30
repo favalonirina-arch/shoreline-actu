@@ -8,7 +8,7 @@ on:
       commande:
         description: "Que faire ?"
         type: choice
-        options: [essai, jour, guet, suivi, sources, buffer, verifier]
+        options: [essai, jour, photo, guet, suivi, sources, buffer, verifier]
 permissions:
   contents: write
   actions: write
@@ -16,7 +16,7 @@ permissions:
   pages: write
   id-token: write
 # Une seule exécution à la fois pour ce qui écrit ou publie ; les vérifications n'attendent pas la surveillance.
-concurrency: ${{ contains(fromJSON('["essai","sources","buffer","verifier"]'), inputs.commande) && 'lecture' || 'actualite' }}
+concurrency: ${{ contains(fromJSON('["photo","essai","sources","buffer","verifier"]'), inputs.commande) && 'lecture' || 'actualite' }}
 jobs:
   actualite:
     runs-on: ubuntu-latest

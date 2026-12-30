@@ -18,7 +18,7 @@ L'annonce automatique fonctionne même si vous retouchez l'article. Si vous le r
 
 ## Photos
 
-L'outil cherche des photos **CC0 ou du domaine public** (Wikimedia Commons, Openverse) et garde la plus adaptée, ou aucune. Il la réduit à 800 × 420 pixels et environ 80 Ko. Une licence libre ne couvre pas le droit à l'image des personnes : regardez la photo avant de publier.
+L'outil cherche des photos **CC0 ou du domaine public** (Wikimedia Commons, Openverse) et garde la plus adaptée. Il y a **toujours une image** : une photo du sujet, sinon du pays, sinon une photo générale, et en tout dernier recours un visuel « News » créé par l'outil. La photo ne vous plaît pas ? Lancez `photo` (voir plus bas) pour en avoir une autre. Il la réduit à 800 × 420 pixels et environ 80 Ko. Une licence libre ne couvre pas le droit à l'image des personnes : regardez la photo avant de publier.
 
 ## Clés
 
@@ -34,4 +34,4 @@ Si Buffer contient plusieurs comptes du même réseau, indiquez le nom ou le typ
 
 ## Lancer à la main
 
-Onglet **Actions > Actualité quotidienne > Run workflow** : `jour` (page du jour), `essai` (aperçu sans rien créer), `guet` (surveille le site et annonce dès la publication), `suivi` (un seul contrôle), `sources` (vérifie les journaux et les photos), `buffer` (vérifie les comptes Buffer sans publier).
+Onglet **Actions > Actualité quotidienne > Run workflow** : `jour` (page du jour), `photo` (cherche une autre photo pour le dernier article), `essai` (aperçu sans rien créer), `guet` (surveille le site et annonce dès la publication), `suivi` (un seul contrôle), `sources` (vérifie les journaux et les photos), `buffer` (vérifie les comptes Buffer sans publier).
