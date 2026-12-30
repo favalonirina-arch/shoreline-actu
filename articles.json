@@ -78,12 +78,14 @@
   ],
   "image": {
    "fichier": "photos/2026-12-30.jpg",
-   "description": "Des bâtiments et des espaces verts dans un quartier de Khartoum au Soudan.",
+   "description": "Une vue satellite du fleuve Nil traversant le paysage désertique du Soudan.",
    "licence": "domaine public",
-   "auteur": "eltoumasim",
-   "page": "https://www.flickr.com/photos/133115925@N04/17409415988"
+   "auteur": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Sudan_Nile_River_17oct2001_Nubia.jpg"
   },
-  "photos_ecartees": []
+  "photos_ecartees": [
+   "https://www.flickr.com/photos/133115925@N04/17409415988"
+  ]
  },
  {
   "date": "2026-12-29",
