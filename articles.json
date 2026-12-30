@@ -76,7 +76,14 @@
     "lien": "https://www.france24.com/fr/afrique/20261229-guerre-soudan-derri%C3%A8re-soutien-%C3%A9thiopien-fsr-engrenage-r%C3%A9gional"
    }
   ],
-  "image": null
+  "image": {
+   "fichier": "photos/2026-12-30.jpg",
+   "description": "Des bâtiments et des espaces verts dans un quartier de Khartoum au Soudan.",
+   "licence": "domaine public",
+   "auteur": "eltoumasim",
+   "page": "https://www.flickr.com/photos/133115925@N04/17409415988"
+  },
+  "photos_ecartees": []
  },
  {
   "date": "2026-12-29",
