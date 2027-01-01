@@ -255,7 +255,7 @@
   "langue": "en",
   "genre": "national",
   "titre": "Outlooks for the Refoundation in Madagascar Set for 2027",
-  "url": "",
+  "url": "https://www.shoreline-talent.com/en/outlooks-for-the-refoundation-in-madagascar-set-for-2027/",
   "page": "https://github.com/favalonirina-arch/shoreline-actu/issues/6",
   "texte": "Outlooks for the Refoundation in Madagascar Set for 2027\nOn December 31, 2026, the leader of the transition authority spoke from the city of Tolagnaro to outline upcoming government directions. This address reviews the executive's record and formalizes the roadmap for the Refoundation in Madagascar for the year 2027.\nFourteen months after taking power in October 2025, the Head of State spoke at a decisive moment for local institutions. The year 2027 provides for the conclusion of the National Dialogue, the organization of a constitutional referendum establishing the Fifth Republic, and the holding of the presidential election. However, the process is raising reservations among observers regarding the transparency of the procedures conducted by the Christian Council of Churches in Madagascar. Political alliance movements observed within the National Assembly are also reviving fears regarding the opportunistic practices of former regimes.\nSocio-economic difficulties represent a major concern for the population, as nearly 80% of residents suffer from monetary poverty. Recurrent power outages that occurred until late December 2026 in Antananarivo, Mahajanga, and Toamasina exacerbate household dissatisfaction. In an attempt to curb the energy crisis, the deployment of infrastructure for the Tampoketsa solar power plant and the Toliara coal thermal unit is being watched particularly closely. The potential rise in diesel prices and the reintroduction of automatic fuel price adjustments are fueling fears of an inflationary surge.\nIn terms of governance, priorities include renewing the public service, clamping down on financial offenses, and restoring civil security, which was shaken in 2026 by a series of kidnappings and armed robberies. On the diplomatic front, the government expanded external contacts, completing seventeen international trips in fourteen months. The island nation is coveted for its mineral wealth while initiating a rapprochement with Russia. Furthermore, the country entered into agreements with a Nigerian group to explore the southern subsoil in exchange for the delivery of three aircraft, as well as with Huawei to deploy 5G technology, shortly after suffering a cyberattack.\nIn parallel with state issues, the country is facing extreme weather conditions with severe health consequences. In Mahajanga, temperatures soared to 41°C at the end of December 2026, causing the death of a street vendor in the Aranta neighborhood from heat stroke. Additionally, doctors at the Androva University Hospital Center recorded twenty-one cases of children suffering from heat-induced seizures over the last thirty days. Medical teams recommend consuming between 2 and 2.5 liters of water daily to maintain organ function amid thermoregulation failure.",
   "sources": [
@@ -267,12 +267,28 @@
    "chiffres absents des sources : 80"
   ],
   "image_page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Madagascar_in_September_2003.jpg",
-  "image_url": "",
+  "image_url": "https://www.shoreline-talent.com/wp-content/uploads/2027/01/refondation-a-madagascar-enjeux-2027.jpg",
   "textes": {
    "facebook": "On the occasion of New Year's greetings on December 31, 2026, the Head of State presented the country's political and economic roadmap. Between a constitutional referendum, energy supply crisis, and heatwaves, numerous projects await the government in 2027. #Madagascar #Refoundation",
    "linkedin": "On December 31, 2026, a solemn address unveiled the island nation's institutional and economic priorities for 2027. The schedule includes completing the National Dialogue, holding a constitutional referendum, and restarting energy infrastructure projects. How can the private sector anticipate these major transformations in the business environment? #Madagascar #Refoundation #Africa",
    "x": "December 31, 2026 address: the course is set for 2027 with the constitutional referendum, resolving the energy crisis, and restructuring public services in Madagascar. #Madagascar"
   },
-  "reseaux": {}
+  "reseaux": {
+   "facebook": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b37d8a057624d7ef7d72994"
+   },
+   "linkedin": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b37d8a55491fab3503d23bc"
+   },
+   "x": {
+    "etat": "envoye",
+    "essais": 0,
+    "buffer_id": "6b37d8b07dc5efb273529383"
+   }
+  }
  }
 ]
