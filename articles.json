@@ -1,5 +1,88 @@
 [
  {
+  "date": "2027-01-02",
+  "genre": "international",
+  "fr": {
+   "titre": "Une trêve humanitaire en RDC conclue face aux combats et à Ebola",
+   "chapeau": "Un accord instituant une trêve humanitaire en RDC est entré en vigueur le 31 décembre 2026 dans les provinces du Nord-Kivu et du Sud-Kivu. Facilitée par plusieurs médiateurs internationaux, cette décision vise à secourir les populations civiles touchées par les affrontements et à contenir la propagation d'Ebola.",
+   "paragraphes": [
+    "Le 31 décembre 2026, le gouvernement de la République démocratique du Congo et le Front pour la refondation de la nation ont officialisé un arrêt des hostilités d'une durée initiale d'un mois renouvelable. Créé en octobre 2026 pour prendre la suite de l'Alliance fleuve Congo et de son alliance avec le M23, ce mouvement politico-militaire a pour leader l'ancien président Joseph Kabila et bénéficie du soutien du Rwanda. La conclusion des négociations a été facilitée par des acteurs internationaux incluant le Qatar, les États-Unis et l'Union africaine, avec l'appui de la Belgique, du Royaume-Uni et de la Suisse.",
+    "L'application des engagements demeure extrêmement précaire sur le terrain. Dès le 1er janvier 2027, seulement treize heures après le démarrage théorique du cessez-le-feu, le porte-parole du groupe armé a dénoncé des frappes effectuées au moyen d'artillerie lourde et de drones de combat. Malgré ces déclarations, les résidents de la ville d'Uvira ont constaté la cessation temporaire des tirs qui résonnaient les jours précédents. Cette commune stratégique avait déjà subi des violences l'année précédente, lorsque les insurgés s'en étaient emparés avant d'abandonner leurs positions sous la pression des Nations Unies.",
+    "Sur le plan sanitaire, l'arrêt des combats constitue une exigence absolue pour mener la riposte contre l'épidémie d'Ebola qui touche huit provinces et soixante-dix zones de santé. Les données communiquées par les autorités sanitaires et l'Organisation mondiale de la santé recensent 14 196 cas confirmés et 7 184 décès, représentant un taux de mortalité de 50,6 %. Les provinces de l'Ituri et du Nord-Kivu regroupent 94 % des infections causées par la souche Bundibugyo, qui a également contaminé 297 agents de santé. Face à ce bilan, le directeur de l'OMS ainsi que Catherine Pollard, Secrétaire générale par intérim des Nations Unies, préconisent d'étendre la trêve sur au moins six mois.",
+    "L'instabilité sécuritaire continue de peser lourdement sur la population et le fonctionnement des activités locales. Les récents affrontements autour d'Uvira ont provoqué le déplacement de plus de 156 000 personnes et poussé le Comité international de la Croix-Rouge à déployer en urgence une équipe chirurgicale face à l'afflux de blessés par armes à feu. Selon une analyse de l'expert Henry-Pacifique Mayala, membre d'un organisme congolais d'étude des affaires politiques et des violences, les belligérants ont fréquemment profité des pauses passées pour réorganiser leurs forces et préparer de nouvelles offensives."
+   ],
+   "mot_cle": "trêve humanitaire en RDC",
+   "mots_cles": [
+    "Sud-Kivu",
+    "Nord-Kivu",
+    "épidémie Ebola",
+    "Nations Unies",
+    "Uvira"
+   ],
+   "titre_seo": "Trêve humanitaire en RDC : enjeux et urgence sanitaire",
+   "meta_description": "La trêve humanitaire en RDC est entrée en vigueur pour secourir les populations et faire face à l'épidémie meurtrière d'Ebola.",
+   "slug": "treve-humanitaire-en-rdc-accord-ebola",
+   "lien_interne": null
+  },
+  "en": {
+   "titre": "A humanitarian truce in DRC comes into force amid fighting and Ebola",
+   "chapeau": "An agreement establishing a humanitarian truce in DRC entered into force on December 31, 2026, in North Kivu and South Kivu provinces. Facilitated by several international mediators, this decision aims to assist civilian populations affected by clashes and to contain the spread of Ebola.",
+   "paragraphes": [
+    "On December 31, 2026, the government of the Democratic Republic of the Congo and the Front for the Refoundation of the Nation formalized a cessation of hostilities for an initial renewable period of one month. Created in October 2026 to succeed the Congo River Alliance and its alliance with the M23, this politico-military movement is led by former President Joseph Kabila and enjoys the support of Rwanda. The conclusion of negotiations was facilitated by international actors including Qatar, the United States, and the African Union, with support from Belgium, the United Kingdom, and Switzerland.",
+    "The implementation of commitments remains extremely precarious on the ground. On January 1, 2027, just thirteen hours after the theoretical start of the ceasefire, the armed group's spokesperson denounced strikes carried out using heavy artillery and combat drones. Despite these statements, residents of the city of Uvira noted a temporary halt to the gunfire that had echoed in previous days. This strategic municipality had already suffered violence the previous year, when insurgents captured it before abandoning their positions under pressure from the United Nations.",
+    "On the health front, halting the fighting is an absolute requirement to carry out the response to the Ebola epidemic affecting eight provinces and seventy health zones. Data communicated by health authorities and the World Health Organization record 14,196 confirmed cases and 7,184 deaths, representing a mortality rate of 50.6%. Ituri and North Kivu provinces account for 94% of infections caused by the Bundibugyo strain, which has also infected 297 health workers. In light of these figures, the WHO Director and Catherine Pollard, Acting Secretary-General of the United Nations, recommend extending the truce for at least six months.",
+    "Security instability continues to weigh heavily on the population and local activities. Recent clashes around Uvira displaced over 156,000 people and prompted the International Committee of the Red Cross to urgently deploy a surgical team to handle the influx of gunshot casualties. According to an analysis by expert Henry-Pacifique Mayala, a member of a Congolese political affairs and violence research organization, belligerents have frequently taken advantage of past pauses to reorganize their forces and prepare new offensives."
+   ],
+   "mot_cle": "humanitarian truce in DRC",
+   "mots_cles": [
+    "North Kivu",
+    "South Kivu",
+    "Ebola epidemic",
+    "Democratic Republic of the Congo",
+    "World Health Organization"
+   ],
+   "titre_seo": "Humanitarian truce in DRC agreed amid Ebola crisis",
+   "meta_description": "A humanitarian truce in DRC has come into force to assist civilians caught in fighting and contain a severe Ebola outbreak in eastern provinces.",
+   "slug": "humanitarian-truce-in-drc-ebola",
+   "lien_interne": null
+  },
+  "textes": {
+   "facebook": "Une trêve humanitaire d'un mois a été conclue dans l'est de la République démocratique du Congo pour secourir les populations et freiner l'épidémie d'Ebola. Malgré cet accord international, des frappes sont déjà dénoncées sur le terrain par les combattants. Découvrez les enjeux sanitaires et sécuritaires de cette décision. #RDC #Ebola",
+   "linkedin": "L'accord de trêve humanitaire conclu en République démocratique du Congo représente un enjeu vital pour l'accès aux soins et la lutte contre l'épidémie d'Ebola. Face au déplacement de 156 000 personnes et aux urgences médicales, la sécurité des accès reste le préalable indispensable au maintien des opérations. Toutefois, les accusations d'attaques formulées dès les premières heures rappellent l'extrême fragilité de ce cessez-le-feu. Comment les organisations internationales peuvent-elles pérenniser leurs actions dans un tel contexte ? #RDC #SantePublique #Humanitaire",
+   "x": "Entrée en vigueur d'une trêve humanitaire en RDC pour lutter contre l'épidémie d'Ebola et protéger les civils. Malgré l'accord, la situation sécuritaire reste très précaire sur le terrain. #RDC"
+  },
+  "textes_en": {
+   "facebook": "A one-month humanitarian truce has been agreed in eastern Democratic Republic of the Congo to assist civilians and curb the Ebola epidemic. Despite this international deal, strikes have already been denounced by fighters on the ground. Discover the health and security stakes of this decision. #DRC #Ebola",
+   "linkedin": "The humanitarian truce agreement reached in the Democratic Republic of the Congo represents a vital lifeline for healthcare access and fighting the Ebola epidemic. With over 156,000 people displaced and urgent medical needs escalating, safe access remains an indispensable prerequisite. However, claims of attacks within hours highlight the extreme fragility of this ceasefire. How can international organizations sustain their work in such a volatile environment? #DRC #PublicHealth #Humanitarian",
+   "x": "A humanitarian truce in DRC has taken effect to combat Ebola and protect civilians. Despite the deal, security remains highly precarious on the ground. #DRC"
+  },
+  "alertes": [],
+  "sources": [
+   {
+    "media": "France 24",
+    "titre": "RD Congo : trêve d'un mois dans l'est entre les forces gouvernementales et les rebelles du FRN",
+    "lien": "https://www.france24.com/fr/%C3%A9missions/journal-de-l-afrique/20270101-rd-congo-une-tr%C3%AAve-d-un-mois-dans-l-est-entre"
+   },
+   {
+    "media": "RFI",
+    "titre": "Est de la RDC: la trêve déjà fragilisée, le FRN dénonce des attaques",
+    "lien": "https://www.rfi.fr/fr/afrique/20270101-est-de-la-rdc-la-tr%C3%AAve-d%C3%A9j%C3%A0-fragilis%C3%A9e-le-frn-d%C3%A9noncent-des-attaques"
+   },
+   {
+    "media": "ONU Info",
+    "titre": "RDC : l’ONU salue une trêve humanitaire d’un mois, cruciale face à Ebola",
+    "lien": "https://news.un.org/feed/view/fr/story/2027/01/1160099"
+   }
+  ],
+  "image": {
+   "fichier": "photos/2027-01-02.jpg",
+   "description": "Des soldats en uniforme portant des bérets rouges en République démocratique du Congo.",
+   "licence": "domaine public",
+   "auteur": "USAFRICOM",
+   "page": "https://www.flickr.com/photos/44606090@N06/5660504234"
+  }
+ },
+ {
   "date": "2027-01-01",
   "genre": "national",
   "fr": {
